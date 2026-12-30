@@ -1,0 +1,78 @@
+namespace bloodscape
+
+priv fn output(s: str) -> u8 needs { std.sys.Stdio } {
+    std.sys.Stdio.write_out(s) catch { std.sys.IoError { .. } => return 1 }
+    0
+}
+
+priv fn headless_page(page: Page) -> u8 needs { std.sys.Stdio } {
+    let out = "${page.doc.title}\n${page.url}\n${page.status}\n\n"
+    for b in page.doc.blocks {
+        if b.kind == .Link {
+            out.push("${b.text} [${b.target}]\n")
+        } else if b.kind == .Rule { out.push("────────\n") }
+        else { out.push("${b.text}\n") }
+    }
+    if page.doc.truncated { out.push("\n[document truncated]\n") }
+    let code = output(out)
+    if code != 0 { return code }
+    if page.status == "Navigation refused" { 1 } else { 0 }
+}
+
+priv fn headless(url: str) -> u8 needs { std.sys.Stdio, http.Client } {
+    if address_target(url) is .Some(address) { return headless_page(load_page(address)) }
+    std.sys.Stdio.eprintln("Refused address.")
+    2
+}
+
+priv fn dump_dom(page: Page) -> u8 needs { std.sys.Stdio } {
+    if page.status == "Navigation refused" { return headless_page(page) }
+    let .Some(tree) = page.doc.tree else { return 2 }
+    output(std.json.encode(tree))
+}
+
+priv fn query_tag(page: Page, tag: str) -> u8 needs { std.sys.Stdio } {
+    if page.status == "Navigation refused" { return headless_page(page) }
+    let .Some(tree) = page.doc.tree else { return 2 }
+    output(std.json.encode(tree.elements(std.text.ascii_lower_str(tag))))
+}
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, http.DnsLookup, tls.awslc.Sys, tls.awslc.Live, ui.WindowHost } {
+        let args = std.os.args()
+        if args.len() == 2 && (args[0] == "--headless-local" || args[0] == "--dump-dom-local") {
+            provide { http.ClientFetch(http.ClientFetchConfig { allow_http: true, allow_private_ips: true }) } {
+                let page = fetch_local_fixture(args[1])
+                return if args[0] == "--dump-dom-local" { dump_dom(page) } else { headless_page(page) }
+            }
+        }
+        if args.len() == 3 && (args[0] == "--screenshot-local" || args[0] == "--query-tag-local") {
+            provide { http.ClientFetch(http.ClientFetchConfig { allow_http: true, allow_private_ips: true }) } {
+                let page = fetch_local_fixture(args[2])
+                return if args[0] == "--query-tag-local" { query_tag(page, args[1]) } else { screenshot(page, args[1]) }
+            }
+        }
+        provide { http.ClientFetch(http.ClientFetchConfig.default()) } {
+            if args.is_empty() { return launch() }
+            if args[0] == "--help" {
+                return output("Bloodscape 0.1 · experimental browser\nUsage: bloodscape [--headless URL | --dump-dom URL | --query-tag TAG URL | --screenshot FILE URL | --headless-local URL | --dump-dom-local URL | --query-tag-local TAG URL | --screenshot-local FILE URL | --version | --help]\n")
+            }
+            if args[0] == "--version" { return output("Bloodscape 0.1.0\n") }
+            if args[0] == "--headless" && args.len() == 2 { return headless(args[1]) }
+            if args[0] == "--dump-dom" && args.len() == 2 {
+                let .Some(url) = address_target(args[1]) else { return 2 }
+                return dump_dom(load_page(url))
+            }
+            if args[0] == "--query-tag" && args.len() == 3 {
+                let .Some(url) = address_target(args[2]) else { return 2 }
+                return query_tag(load_page(url), args[1])
+            }
+            if args[0] == "--screenshot" && args.len() == 3 {
+                let .Some(url) = address_target(args[2]) else { return 2 }
+                return screenshot(load_page(url), args[1])
+            }
+            std.sys.Stdio.eprintln("Unknown arguments. Run --help.")
+            2
+        }
+    }
+}

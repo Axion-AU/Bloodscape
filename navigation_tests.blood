@@ -1,0 +1,100 @@
+namespace bloodscape
+
+test "address field normalizes domains, searches and rejects invalid schemes" {
+    assert address_target("example.com") == .Some("https://example.com/")
+    assert address_target("bloodscape:home") == .Some(HOME)
+    assert address_target("file:///etc/passwd").is_none()
+    assert address_target("http://example.com/").is_none()
+    assert address_target("javascript:alert(1)").is_none()
+    let search = address_target("one & two") ?? ""
+    assert search == "https://html.duckduckgo.com/html/?q=one%20%26%20two"
+}
+
+test "relative links use response URL and never invoke host protocols" {
+    assert link_target("https://example.com/dir/page", "../about") == .Some("https://example.com/about")
+    assert link_target("https://example.com/", "javascript:alert(1)").is_none()
+    assert link_target("https://example.com/", "file:///etc/passwd").is_none()
+    assert link_target("https://example.com/", "bloodscape:home").is_none()
+    assert link_target(HOME, FIXTURE) == .Some(FIXTURE)
+    assert link_target("https://example.com/", "#section").is_none()
+}
+
+test "navigation keeps per-tab history and truncates forward entries" {
+    let t = new_tab(1)
+    t.commit(local_page(FIXTURE))
+    t.commit(local_page(ABOUT))
+    t.back()
+    assert t.current().url == FIXTURE
+    t.forward()
+    assert t.current().url == ABOUT
+    t.back()
+    t.commit(local_page(HOME))
+    assert t.entries.len() == 3
+    assert t.current().url == HOME
+    t.forward()
+    assert t.current().url == HOME
+}
+
+test "history eviction retains bounded current entry" {
+    let t = new_tab(1)
+    for _ in 0..30 { t.commit(local_page(FIXTURE)) }
+    assert t.entries.len() == MAX_HISTORY
+    assert t.cursor == MAX_HISTORY - 1
+    assert t.current().url == FIXTURE
+}
+
+test "new tabs close safely and preserve a valid active tab" {
+    let s = Browser.new()
+    s.add_tab()
+    s.add_tab()
+    s.select_tab(1)
+    let id = s.tabs[1].id
+    s.close_tab(0)
+    assert s.active == 0 && s.tabs[0].id == id
+    s.close_tab(0)
+    s.close_tab(0)
+    assert s.tabs.len() == 1
+    assert s.tabs[s.active].current().url == HOME
+}
+
+test "bookmark toggles and uses current page" {
+    let s = Browser.new()
+    s.bookmark()
+    assert s.bookmarks.len() == 1
+    s.bookmark()
+    assert s.bookmarks.is_empty()
+}
+
+test "HTTP adapter parses HTML response through injectable client" {
+    let headers = http.ClientHeaders.new()
+    headers.set("Content-Type", "text/html; charset=utf-8")?
+    let route = http.StubRoute.ok(.Get, .Exact { path: "/page" }, 200, move headers, std.bytes.of_str("<title>Fetched</title><p>Actual body</p>"))
+    let config = http.ClientStubConfig.empty().with_route(move route)
+    provide { http.Client.Stub(move config) } {
+        let page = fetch_page("https://example.com/page")
+        assert page.doc.title == "Fetched"
+        assert page.doc.blocks[0].text == "Actual body"
+    }
+}
+
+test "HTTP adapter refuses unsupported content types" {
+    let headers = http.ClientHeaders.new()
+    headers.set("Content-Type", "application/octet-stream")?
+    let route = http.StubRoute.ok(.Get, .Exact { path: "/payload" }, 200, move headers, std.bytes.of_str("not HTML"))
+    let config = http.ClientStubConfig.empty().with_route(move route)
+    provide { http.Client.Stub(move config) } {
+        assert fetch_page("https://example.com/payload").status == "Navigation refused"
+    }
+}
+
+test "local mode refuses redirects and other hosts" {
+    let headers = http.ClientHeaders.new()
+    headers.set("Location", "https://example.com/private")?
+    let route = http.StubRoute.ok(.Get, .Exact { path: "/" }, 302, move headers, [])
+    let config = http.ClientStubConfig.empty().with_route(move route)
+    provide { http.Client.Stub(move config) } {
+        assert fetch_local_fixture("http://127.0.0.1:8000/").status == "Navigation refused"
+        assert fetch_local_fixture("http://localhost:8000/").status == "Navigation refused"
+        assert fetch_local_fixture("http://192.168.1.2/").status == "Navigation refused"
+    }
+}

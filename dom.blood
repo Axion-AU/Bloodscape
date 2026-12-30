@@ -1,0 +1,213 @@
+namespace bloodscape
+
+pub const MAX_DOM_NODES: u64 = 4096
+pub const MAX_DOM_DEPTH: u64 = 128
+priv const MAX_ATTRIBUTES: u64 = 64
+
+@derive(Eq, Show, Copy, std.Json)
+pub enum NodeKind { Document, Element, Text, Comment, Doctype }
+
+@derive(Eq, Show, std.Json)
+pub struct Attribute {
+    pub name: str
+    pub value: str
+}
+
+@derive(std.Json)
+pub struct Node {
+    pub kind: NodeKind
+    pub name: str = ""
+    pub text: str = ""
+    pub attributes: Vec<Attribute> = []
+    pub parent: Option<u64> = .None
+    pub children: Vec<u64> = []
+}
+
+@derive(std.Json)
+pub struct Dom {
+    pub nodes: Vec<Node> = [Node { kind: .Document }]
+    pub truncated: bool = false
+}
+
+pub fn Node.attribute(n: Node, name: str) -> Option<str> {
+    for a in n.attributes {
+        if a.name == name { return .Some(a.value.clone()) }
+    }
+    .None
+}
+
+/// Appends an owned node to a valid parent. IDs are stable within this arena.
+/// No untrusted file, network, or code authority exists inside the document.
+pub fn Dom.append(mut tree: Dom, parent: u64, move node: Node) -> Option<u64> {
+    if parent >= tree.nodes.len() || tree.nodes.len() >= MAX_DOM_NODES {
+        tree.truncated = true
+        return .None
+    }
+    if tree.nodes[parent].kind != .Document && tree.nodes[parent].kind != .Element { return .None }
+    if !node.children.is_empty() || node.kind == .Document { return .None }
+    let id = tree.nodes.len()
+    node.parent = .Some(parent)
+    tree.nodes.push(move node)
+    tree.nodes[parent].children.push(id)
+    .Some(id)
+}
+
+pub fn Dom.elements(tree: Dom, tag: str) -> Vec<u64> {
+    let found: Vec<u64> = []
+    for i in 0..tree.nodes.len() {
+        if tree.nodes[i].kind == .Element && tree.nodes[i].name == tag { found.push(i) }
+    }
+    found
+}
+
+priv fn attribute_name_byte(b: u8) -> bool {
+    !whitespace(b) && b != 47 && b != 61 && b != 62 && b != 60 && b != 34 && b != 39
+}
+
+priv fn attributes(tail: str) -> Vec<Attribute> {
+    let attrs: Vec<Attribute> = []
+    let i: u64 = 0
+    while i < tail.len() && attrs.len() < MAX_ATTRIBUTES {
+        while i < tail.len() && (whitespace(tail.byte(i)) || tail.byte(i) == 47) { i += 1 }
+        let start = i
+        while i < tail.len() && attribute_name_byte(tail.byte(i)) { i += 1 }
+        if start == i {
+            if i < tail.len() { i += 1 }
+            continue
+        }
+        let key = std.text.ascii_lower_str(tail[start..i].clone()).clone()
+        while i < tail.len() && whitespace(tail.byte(i)) { i += 1 }
+        let value = ""
+        if i < tail.len() && tail.byte(i) == 61 {
+            i += 1
+            while i < tail.len() && whitespace(tail.byte(i)) { i += 1 }
+            if i < tail.len() {
+                let quote = tail.byte(i)
+                let quoted = quote == 34 || quote == 39
+                if quoted { i += 1 }
+                let v = i
+                if quoted { while i < tail.len() && tail.byte(i) != quote { i += 1 } }
+                else { while i < tail.len() && !whitespace(tail.byte(i)) { i += 1 } }
+                value = text_prefix(html.decode_entities(tail[v..i].clone()), 4096)
+                if quoted && i < tail.len() { i += 1 }
+            }
+        }
+        let duplicate = for a in attrs { if a.name == key { break true } } else { false }
+        if !duplicate { attrs.push(Attribute { name: move key, value: move value }) }
+    }
+    attrs
+}
+
+priv fn void_element(name: str) -> bool {
+    name == "area" || name == "base" || name == "br" || name == "col" ||
+        name == "embed" || name == "hr" || name == "img" || name == "input" ||
+        name == "link" || name == "meta" || name == "param" || name == "source" ||
+        name == "track" || name == "wbr"
+}
+
+priv fn opaque_text(name: str) -> bool {
+    name == "script" || name == "style" || name == "title" || name == "textarea"
+}
+
+priv fn closing_at(lower: str, name: str, start: u64) -> u64 {
+    let n = lower.len()
+    let needle = "</$name"
+    let pos = start
+    while pos < n {
+        let found = lower.find_from(needle, pos) ?? n
+        if found == n { return n }
+        let after = found + needle.len()
+        if after == n || lower.byte(after) == 62 || lower.byte(after) == 47 || whitespace(lower.byte(after)) {
+            return found
+        }
+        pos = after
+    }
+    n
+}
+
+priv fn append_dom_text(mut tree: Dom, parent: u64, raw: str, decode: bool) {
+    if raw.is_empty() { return }
+    let text = if decode { html.decode_entities(raw) } else { raw.clone() }
+    let _ = tree.append(parent, Node { kind: .Text, text: move text })
+}
+
+priv fn close_stack(mut stack: Vec<u64>, tree: Dom, name: str) {
+    let i = stack.len()
+    while i > 1 {
+        i -= 1
+        if tree.nodes[stack[i]].name == name {
+            stack.truncate(i)
+            return
+        }
+    }
+}
+
+/// Owned DOM tree construction v0.1. NOT the WHATWG HTML5 insertion-mode
+/// algorithm yet: no foster parenting, adoption agency, foreign-content or
+/// implicit html/head/body insertion. All nodes retain stable indices.
+pub fn parse_dom(source: str) -> Dom {
+    let input = text_prefix(source, MAX_BODY)
+    let lower = std.text.ascii_lower_str(input)
+    let n = input.len()
+    let tree = Dom {}
+    tree.truncated = n < source.len()
+    let stack: Vec<u64> = [0]
+    let at: u64 = 0
+    while at < n && tree.nodes.len() < MAX_DOM_NODES {
+        let parent = stack[stack.len() - 1]
+        let open = input.find_from("<", at) ?? n
+        append_dom_text(mut tree, parent, input[at..open], true)
+        if open == n { at = n; break }
+        if input[open..n].starts_with("<!--") {
+            let end = input.find_from("-->", open + 4) ?? n
+            let _ = tree.append(parent, Node { kind: .Comment, text: input[open + 4..end].clone() })
+            at = if end == n { n } else { end + 3 }
+            continue
+        }
+        let end = tag_end(input, open + 1)
+        if end == n { tree.truncated = true; break }
+        if lower[open..end].starts_with("<!doctype") {
+            let _ = tree.append(parent, Node { kind: .Doctype, text: input[open + 2..end].clone() })
+            at = end + 1
+            continue
+        }
+        let t = read_tag(input[open + 1..end])
+        if t.name.is_empty() {
+            append_dom_text(mut tree, parent, "<", false)
+            at = open + 1
+            continue
+        }
+        at = end + 1
+        if t.closing {
+            close_stack(mut stack, tree, t.name)
+            continue
+        }
+        // Initial optional-end-tag subset. Full insertion modes are M1.
+        let top = tree.nodes[stack[stack.len() - 1]].name.clone()
+        if (top == "p" && boundary(t.name)) || (top == "li" && t.name == "li") {
+            let _ = stack.pop() ?? 0
+        }
+        let actual_parent = stack[stack.len() - 1]
+        let .Some(id) = tree.append(actual_parent, Node {
+            kind: .Element, name: t.name.clone(), attributes: attributes(t.tail)
+        }) else { break }
+        if void_element(t.name) { continue }
+        if opaque_text(t.name) {
+            let stop = closing_at(lower, t.name, at)
+            append_dom_text(mut tree, id, input[at..stop], t.name == "title" || t.name == "textarea")
+            if stop == n { at = n }
+            else {
+                let close_end = tag_end(input, stop + 2)
+                at = if close_end == n { n } else { close_end + 1 }
+            }
+            continue
+        }
+        if stack.len() < MAX_DOM_DEPTH { stack.push(id) }
+        else {
+            tree.truncated = true
+            break
+        }
+    }
+    if at < n { tree.truncated = true }
+    tree
+}

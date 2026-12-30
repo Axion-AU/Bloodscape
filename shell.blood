@@ -1,0 +1,240 @@
+namespace bloodscape
+
+@derive(Eq, Show)
+priv enum Message {
+    Edit(str)
+    Go
+    Open(str)
+    Link(str)
+    Back
+    Forward
+    Reload
+    Home
+    AddTab
+    Select(u64)
+    Close(u64)
+    Bookmark
+    ToggleBookmarks
+    FocusAddress
+    Quit
+}
+
+priv fn ink() -> ui.Color { ui.Color.from_rgb(0xede8e4, 1.0) }
+priv fn secondary() -> ui.Color { ui.Color.from_rgb(0xaca2a2, 1.0) }
+priv fn accent() -> ui.Color { ui.Color.from_rgb(0xf08786, 1.0) }
+priv fn canvas_bg() -> ui.Color { ui.Color.from_rgb(0x181519, 1.0) }
+priv fn panel_bg() -> ui.Color { ui.Color.from_rgb(0x251e24, 1.0) }
+
+priv fn fill_text(mut v: ui.View<Message>, key: str, label: str, size: f32, face: u8, color: ui.Color) {
+    let style = v.style(ui.Style { font: ui.Font.sized(size, face), color: .Some(color) })
+    v.text_box(key, label, .Fill, .Hug, style)
+}
+
+priv fn draw_document(page: Page, mut v: ui.View<Message>) {
+    let body = v.style(ui.Style { color: .Some(ink()), font: ui.Font.sized(15.0, ui.FACE_REGULAR) })
+    let heading_style = v.style(ui.Style { color: .Some(ink()), font: ui.Font.sized(34.0, ui.FACE_SEMIBOLD) })
+    let subheading = v.style(ui.Style { color: .Some(ink()), font: ui.Font.sized(23.0, ui.FACE_SEMIBOLD) })
+    let muted = v.style(ui.Style { color: .Some(secondary()), font: ui.Font.sized(13.0, ui.FACE_REGULAR) })
+    let link_style = v.style(ui.Style {
+        color: .Some(accent()), font: ui.Font.sized(15.0, ui.FACE_MEDIUM),
+        bg: .Some(panel_bg()), hover_bg: .Some(ui.Color.from_rgb(0x4b303b, 1.0)),
+        radius: 6.0, pad: ui.Insets.xy(12.0, 9.0), text_align: .Some(.Left)
+    })
+    let rule = v.style(ui.Style { bg: .Some(ui.Color.from_rgb(0x504048, 1.0)) })
+    let code = v.style(ui.Style { color: .Some(ink()), bg: .Some(panel_bg()), pad: ui.Insets.all(12.0), font: ui.Font.sized(14.0, ui.FACE_REGULAR) })
+    for i in 0..page.doc.blocks.len() {
+        let b = page.doc.blocks[i]
+        let key = "block-${i}"
+        match b.kind {
+            .Heading => v.text_box(key, b.text, .Fill, .Hug, heading_style)
+            .Subheading => v.text_box(key, b.text, .Fill, .Hug, subheading)
+            .Text => v.text_box(key, b.text, .Fill, .Hug, body)
+            .ListItem => v.text_box(key, "• ${b.text}", .Fill, .Hug, body)
+            .Code => v.text_box(key, b.text, .Fill, .Hug, code)
+            .Image => v.text_box(key, "Image: ${b.text}", .Fill, .Hug, muted)
+            .Rule => v.rect(key, ui.Box { h: .Fixed(1.0), style: rule })
+            .Link => {
+                if link_target(page.url, b.target).is_some() {
+                    v.button_box(key, b.text, .Fill, .Hug, link_style, .Link(b.target.clone()))
+                } else {
+                    v.text_box(key, b.text, .Fill, .Hug, body)
+                }
+            }
+        }
+    }
+    if page.doc.blocks.is_empty() { v.text("empty", "No renderable content.", muted) }
+    if page.doc.truncated { v.text("truncated", "Document limited by experimental engine bounds.", muted) }
+}
+
+priv fn draw(s: Browser, mut v: ui.View<Message>) {
+    let tab = s.tabs[s.active]
+    let page = tab.current()
+    let root = v.style(ui.Style { bg: .Some(canvas_bg()) })
+    let side = v.style(ui.Style { bg: .Some(panel_bg()), pad: ui.Insets.all(16.0) })
+    let tool = v.style(ui.Style { bg: .Some(panel_bg()), pad: ui.Insets.xy(16.0, 12.0) })
+    let action = v.style(ui.Style {
+        radius: 7.0, pad: ui.Insets.xy(10.0, 7.0), color: .Some(ink()),
+        bg: .Some(ui.Color.from_rgb(0x362a32, 1.0)),
+        hover_bg: .Some(ui.Color.from_rgb(0x543944, 1.0))
+    })
+    let primary = v.style(ui.Style {
+        radius: 7.0, pad: ui.Insets.xy(12.0, 7.0), color: .Some(ui.Color.from_rgb(0x231419, 1.0)),
+        bg: .Some(accent()), font: ui.Font.sized(14.0, ui.FACE_MEDIUM)
+    })
+    let field = v.style(ui.Style {
+        color: .Some(ink()), bg: .Some(canvas_bg()), radius: 7.0,
+        border: .Some(ui.Color.from_rgb(0x51404b, 1.0)), border_w: 1.0,
+        pad: ui.Insets.xy(12.0, 6.0), font: ui.Font.sized(14.0, ui.FACE_REGULAR)
+    })
+    let document = v.style(ui.Style { bg: .Some(canvas_bg()), pad: ui.Insets.all(36.0) })
+    v.col("root", ui.Box { h: .Fill, style: root }) { mut v =>
+        v.key(ui.KeyIn.Char { ch: 108u32 }, ui.Mods { ctrl: true }, .FocusAddress)
+        v.key(ui.KeyIn.Char { ch: 116u32 }, ui.Mods { ctrl: true }, .AddTab)
+        v.key(ui.KeyIn.Char { ch: 114u32 }, ui.Mods { ctrl: true }, .Reload)
+        v.key(ui.KeyIn.Char { ch: 108u32 }, ui.Mods { cmd: true }, .FocusAddress)
+        v.key(ui.KeyIn.Char { ch: 116u32 }, ui.Mods { cmd: true }, .AddTab)
+        v.key(ui.KeyIn.Char { ch: 114u32 }, ui.Mods { cmd: true }, .Reload)
+        v.key(ui.KeyIn.Char { ch: 119u32 }, ui.Mods { ctrl: true }, .Close(s.active))
+        v.row("workspace", ui.Box { h: .Fill }) { mut v =>
+            v.col("sidebar", ui.Box { w: .Fixed(236.0), h: .Fill, gap: 12.0, style: side }) { mut v =>
+                fill_text(mut v, "brand", "Bloodscape", 24.0, ui.FACE_SEMIBOLD, accent())
+                v.button_box("add", "+ New tab", .Fill, .Fixed(36.0), primary, .AddTab)
+                v.scroll("tabs", ui.Box { h: .Fill, gap: 6.0 }) { mut v =>
+                    for i in 0..s.tabs.len() {
+                        let item = s.tabs[i]
+                        let label = text_prefix(item.current().doc.title, 32)
+                        let selected = v.style(ui.Style {
+                            bg: .Some(if i == s.active { ui.Color.from_rgb(0x563441, 1.0) } else { panel_bg() }),
+                            radius: 7.0, color: .Some(ink()), hover_bg: .Some(ui.Color.from_rgb(0x49333d, 1.0)),
+                            font: ui.Font.sized(13.0, ui.FACE_MEDIUM)
+                        })
+                        v.row("tab-${item.id}", ui.Box { align: .Center, gap: 3.0 }) { mut v =>
+                            v.button_box("select", label, .Fill, .Fixed(35.0), selected, .Select(i))
+                            v.button_box("close", "×", .Fixed(29.0), .Fixed(35.0), action, .Close(i))
+                        }
+                    }
+                }
+                v.button_box("saved", if s.show_bookmarks { "Hide bookmarks" } else { "Bookmarks" }, .Fill, .Fixed(34.0), action, .ToggleBookmarks)
+                if s.show_bookmarks {
+                    v.scroll("bookmarks", ui.Box { h: .Fixed(170.0), gap: 4.0 }) { mut v =>
+                        if s.bookmarks.is_empty() { fill_text(mut v, "none", "No saved pages", 13.0, ui.FACE_REGULAR, secondary()) }
+                        for i in 0..s.bookmarks.len() {
+                            v.button_box("saved-${i}", text_prefix(s.bookmarks[i].title, 32), .Fill, .Fixed(32.0), action, .Open(s.bookmarks[i].url.clone()))
+                        }
+                    }
+                }
+                fill_text(mut v, "engine", "Experimental engine · 0.1", 11.0, ui.FACE_REGULAR, secondary())
+            }
+            v.col("main", ui.Box { w: .Fill, h: .Fill, gap: 0.0 }) { mut v =>
+                v.row("toolbar", ui.Box { align: .Center, gap: 7.0, style: tool }) { mut v =>
+                    if tab.cursor > 0 { v.button_styled("back", "←", action, .Back) }
+                    else { v.text("back-disabled", "←", v.style(ui.Style { color: .Some(secondary()) })) }
+                    if tab.cursor + 1 < tab.entries.len() { v.button_styled("forward", "→", action, .Forward) }
+                    else { v.text("forward-disabled", "→", v.style(ui.Style { color: .Some(secondary()) })) }
+                    v.button_styled("reload", "Reload", action, .Reload)
+                    v.button_styled("home", "Home", action, .Home)
+                    v.field("address", "Web address or search", tab.draft, ui.FieldSpec { style: field }, { move value => .Edit(move value) })
+                    v.on_key(ui.KeyIn.Enter, ui.Mods {}, .Go)
+                    v.button_styled("go", "Go", primary, .Go)
+                    v.button_styled("bookmark", "Save", action, .Bookmark)
+                }
+                v.scroll("doc-${tab.id}-${tab.generation}", ui.Box { h: .Fill, gap: 16.0, style: document }) { mut v =>
+                    draw_document(page, mut v)
+                }
+                v.row("status", ui.Box { gap: 12.0, style: tool, align: .Center }) { mut v =>
+                    fill_text(mut v, "status-text", page.status, 12.0, ui.FACE_REGULAR, secondary())
+                    v.space()
+                    v.text("notice", s.notice, v.style(ui.Style { color: .Some(accent()), font: ui.Font.sized(12.0, ui.FACE_REGULAR) }))
+                    v.text("mode", "Static HTML mode", v.style(ui.Style { color: .Some(secondary()), font: ui.Font.sized(12.0, ui.FACE_REGULAR) }))
+                }
+            }
+        }
+    }
+}
+
+priv fn navigate(mut s: Browser, url: str) needs { http.Client } {
+    s.notice = ""
+    s.tabs[s.active].commit(load_page(url))
+}
+
+priv fn on(mut s: Browser, move msg: Message, move cmds: ui.Cmds<Message>) -> ui.Cmds<Message> needs { http.Client } {
+    match msg {
+        .Edit(value) => { s.tabs[s.active].draft = value.clone() }
+        .Go => {
+            let draft = s.tabs[s.active].draft.clone()
+            if address_target(draft) is .Some(url) { navigate(mut s, url) }
+            else { s.notice = "Enter an HTTPS address or search." }
+        }
+        .Open(url) => navigate(mut s, url)
+        .Link(href) => {
+            let base = s.tabs[s.active].current().url.clone()
+            if link_target(base, href) is .Some(url) { navigate(mut s, url) }
+            else { s.notice = "Unsupported link." }
+        }
+        .Back => s.tabs[s.active].back()
+        .Forward => s.tabs[s.active].forward()
+        .Reload => {
+            let url = s.tabs[s.active].current().url.clone()
+            s.tabs[s.active].replace_page(load_page(url))
+        }
+        .Home => navigate(mut s, HOME)
+        .AddTab => s.add_tab()
+        .Select(i) => s.select_tab(i)
+        .Close(i) => s.close_tab(i)
+        .Bookmark => s.bookmark()
+        .ToggleBookmarks => { s.show_bookmarks = !s.show_bookmarks }
+        .FocusAddress => cmds.focus(ui.key("root").child("workspace").child("main").child("toolbar").child("address"))
+        .Quit => cmds.quit()
+    }
+    move cmds
+}
+
+pub fn launch() -> u8 needs { ui.WindowHost, http.Client } {
+    ui.run("Bloodscape", 1240.0, 820.0, Browser.new(), draw, on)
+}
+
+priv fn draw_offscreen(page: Page, mut v: ui.View<Message>) {
+    let document = v.style(ui.Style { bg: .Some(canvas_bg()), pad: ui.Insets.all(36.0) })
+    v.scroll("document", ui.Box { h: .Fill, gap: 16.0, style: document }) { mut v =>
+        draw_document(page, mut v)
+    }
+}
+
+/// The same document paint path runs on a windowless GPU surface. This is a
+/// viewport screenshot, not a full-page capture. It fails if no native backend exists.
+pub fn screenshot(page: Page, path: str) -> u8 needs { ui.WindowHost, std.sys.Fs, std.sys.Stdio } {
+    if page.status == "Navigation refused" {
+        std.sys.Stdio.eprintln(page.doc.title)
+        return 1
+    }
+    let win = ui.Window.open(960.0, 720.0, "Bloodscape offscreen", .Dark, .Headless {})
+    if !win.is_open() {
+        std.sys.Stdio.eprintln("Offscreen renderer unavailable.")
+        return 3
+    }
+    defer win.close()
+    let scene = ui.Scene.open<Message>(512, 960.0, 720.0)
+    let frame = scene.step_host_with(page, mut win, draw_offscreen)
+    let _ = win.present_offscreen(mut scene, frame, false)
+    let size = win.pixel_size()
+    if size.is_empty() { return 3 }
+    let total = size.byte_len()
+    let pixels: buf<u8> = std.buf.filled<u8>(total, 0)
+    let got = {
+        let dst = std.buf.slice_u8_mut(mut pixels, 0, total)
+        win.read_pixels(mut dst)
+    }
+    if got != total { return 3 }
+    let rgba = Vec.with_capacity<u8>(total)
+    for i in 0..(total / 4) {
+        let offset = i * 4
+        rgba.push(pixels.get(offset + 2))
+        rgba.push(pixels.get(offset + 1))
+        rgba.push(pixels.get(offset))
+        rgba.push(255)
+    }
+    let raster = image.Image { w: size.w, h: size.h, pixels: move rgba }
+    let png = image.png_encode(raster) ?? return 4
+    std.sys.Fs.write(path, png) ?? return 4
+    0
+}

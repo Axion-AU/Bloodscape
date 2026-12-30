@@ -1,0 +1,36 @@
+namespace bloodscape
+
+test "DOM arena owns parent child links, attributes and text" {
+    let tree = parse_dom("<!doctype html><main id='root'><p class='name'>A &amp; B</p><img alt='pic'><span>Done</span></main>")
+    let main = tree.elements("main")[0]
+    let p = tree.elements("p")[0]
+    assert tree.nodes[p].parent == .Some(main)
+    assert tree.nodes[main].attribute("id") == .Some("root")
+    assert tree.nodes[p].attribute("class") == .Some("name")
+    let text = tree.nodes[p].children[0]
+    assert tree.nodes[text].kind == .Text
+    assert tree.nodes[text].text == "A & B"
+    let span = tree.elements("span")[0]
+    assert tree.nodes[span].parent == .Some(main)
+}
+
+test "raw script closes only on matching end tag and is not painted" {
+    let tree = parse_dom("<script>text</scriptx>still raw</script><p>visible</p>")
+    let script = tree.elements("script")[0]
+    assert tree.nodes[tree.nodes[script].children[0]].text == "text</scriptx>still raw"
+    let doc = parse_document("<script>text</scriptx>still raw</script><p>visible</p>")
+    assert doc.blocks.len() == 1
+    assert doc.blocks[0].text == "visible"
+}
+
+test "entities decoded exactly once in projection" {
+    let doc = parse_document("<p>&amp;lt;</p>")
+    assert doc.blocks[0].text == "&lt;"
+}
+
+test "DOM depth limit refuses runaway nested markup" {
+    let html = ""
+    for _ in 0..200 { html.push("<div>") }
+    let tree = parse_dom(html)
+    assert tree.truncated && tree.nodes.len() <= MAX_DOM_DEPTH + 1
+}

@@ -1,0 +1,62 @@
+namespace bloodscape
+
+test "semantic document preserves title, headings, paragraphs and links" {
+    let doc = parse_document("<head><title>A &amp; B</title></head><body><h1>Hello</h1><p>one <b>two</b></p><a href='/x?one=1&amp;two=2'>Open</a></body>")
+    assert doc.title == "A & B"
+    assert doc.blocks.len() == 3
+    assert doc.blocks[0].kind == .Heading
+    assert doc.blocks[0].text == "Hello"
+    assert doc.blocks[1].text == "one two"
+    assert doc.blocks[2].kind == .Link
+    assert doc.blocks[2].target == "/x?one=1&two=2"
+}
+
+test "script, styles, comments and head-only material do not appear as text" {
+    let doc = parse_document("<head><title>Title</title>secret</head><script>alert('no')</script><!-- hide --><style>rule</style><p>Visible</p>")
+    assert doc.title == "Title"
+    assert doc.blocks.len() == 1
+    assert doc.blocks[0].text == "Visible"
+}
+
+test "quoted angle bracket and exact attribute names" {
+    let doc = parse_document("<a data-name='>' onhref='/wrong' HREF='/right'>Click</a>")
+    assert doc.blocks.len() == 1
+    assert doc.blocks[0].target == "/right"
+}
+
+test "unsupported images produce alt text without a fetch" {
+    let doc = parse_document("<img src='https://example.com/image' alt='A diagram'>")
+    assert doc.blocks.len() == 1
+    assert doc.blocks[0].kind == .Image
+    assert doc.blocks[0].text == "A diagram"
+}
+
+test "bounded output and malformed document remain recoverable" {
+    let body = ""
+    for _ in 0..600 { body.push("<p>hello</p>") }
+    let doc = parse_document(body)
+    assert doc.blocks.len() == MAX_BLOCKS
+    assert doc.truncated
+    let malformed = parse_document("<h1>Hello</h1><ima")
+    assert malformed.blocks[0].text == "Hello"
+    assert malformed.truncated
+}
+
+test "UTF8 text, entity decoding and block bounds" {
+    let doc = parse_document("<h1>旅 &amp; café</h1><p>Melbourne</p>")
+    assert doc.title == "旅 & café"
+    assert doc.blocks[1].text == "Melbourne"
+}
+
+test "plain text never interprets markup" {
+    let doc = plain_document("<script>literal</script>\nhello")
+    assert doc.blocks.len() == 2
+    assert doc.blocks[0].text == "<script>literal</script>"
+}
+
+test "built-in document is self-contained and navigable" {
+    let page = local_page(FIXTURE)
+    assert page.doc.title == "Engine demonstration"
+    assert page.status == "Local document"
+    assert page.doc.blocks.len() > 5
+}

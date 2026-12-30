@@ -1,0 +1,4085 @@
+{
+  "features": {
+    "a": {
+      "baseline": "high",
+      "name": "<a>",
+      "wpt_variants": 18
+    },
+    "abbr": {
+      "baseline": "high",
+      "name": "<abbr>",
+      "wpt_variants": 0
+    },
+    "abortable-fetch": {
+      "baseline": "high",
+      "name": "Abortable fetch",
+      "wpt_variants": 15
+    },
+    "aborting": {
+      "baseline": "high",
+      "name": "AbortController and AbortSignal",
+      "wpt_variants": 13
+    },
+    "abortsignal-any": {
+      "baseline": "high",
+      "name": "AbortSignal.any()",
+      "wpt_variants": 2
+    },
+    "abortsignal-timeout": {
+      "baseline": "high",
+      "name": "AbortSignal.timeout()",
+      "wpt_variants": 0
+    },
+    "abs-sign": {
+      "baseline": "low",
+      "name": "abs() and sign()",
+      "wpt_variants": 4
+    },
+    "absolute-positioning": {
+      "baseline": "high",
+      "name": "Absolute positioning",
+      "wpt_variants": 92
+    },
+    "accesskey": {
+      "baseline": "high",
+      "name": "accesskey",
+      "wpt_variants": 2
+    },
+    "active-view-transition": {
+      "baseline": "low",
+      "name": "Active view transition",
+      "wpt_variants": 3
+    },
+    "address": {
+      "baseline": "high",
+      "name": "<address>",
+      "wpt_variants": 0
+    },
+    "alerts": {
+      "baseline": "high",
+      "name": "Alerts",
+      "wpt_variants": 1
+    },
+    "align-content-block": {
+      "baseline": "high",
+      "name": "align-content in block layouts",
+      "wpt_variants": 37
+    },
+    "alignment-baseline": {
+      "baseline": "low",
+      "name": "alignment-baseline",
+      "wpt_variants": 77
+    },
+    "all": {
+      "baseline": "high",
+      "name": "all",
+      "wpt_variants": 31
+    },
+    "alpha": {
+      "baseline": "low",
+      "name": "alpha()",
+      "wpt_variants": 0
+    },
+    "alt-text-generated-content": {
+      "baseline": "low",
+      "name": "Alt text for generated content",
+      "wpt_variants": 5
+    },
+    "anchor-positioning": {
+      "baseline": "low",
+      "name": "Anchor positioning",
+      "wpt_variants": 551
+    },
+    "angle-instanced-arrays": {
+      "baseline": "high",
+      "name": "ANGLE_instanced_arrays WebGL extension",
+      "wpt_variants": 0
+    },
+    "animation-composition": {
+      "baseline": "high",
+      "name": "animation-composition",
+      "wpt_variants": 5
+    },
+    "animations-css": {
+      "baseline": "high",
+      "name": "Animations (CSS)",
+      "wpt_variants": 272
+    },
+    "animations-css-animation-accessors": {
+      "baseline": "low",
+      "name": "Animation accessors",
+      "wpt_variants": 0
+    },
+    "appearance": {
+      "baseline": "high",
+      "name": "appearance",
+      "wpt_variants": 27
+    },
+    "aria-attribute-reflection": {
+      "baseline": "high",
+      "name": "ARIA attribute reflection",
+      "wpt_variants": 1
+    },
+    "arianotify": {
+      "baseline": "low",
+      "name": "ariaNotify()",
+      "wpt_variants": 10
+    },
+    "array": {
+      "baseline": "high",
+      "name": "Array (initial support)",
+      "wpt_variants": 0
+    },
+    "array-at": {
+      "baseline": "high",
+      "name": "Array at()",
+      "wpt_variants": 0
+    },
+    "array-by-copy": {
+      "baseline": "high",
+      "name": "Array by copy",
+      "wpt_variants": 0
+    },
+    "array-copywithin": {
+      "baseline": "high",
+      "name": "Array copyWithin()",
+      "wpt_variants": 0
+    },
+    "array-fill": {
+      "baseline": "high",
+      "name": "Array fill()",
+      "wpt_variants": 0
+    },
+    "array-find": {
+      "baseline": "high",
+      "name": "Array find() and findIndex()",
+      "wpt_variants": 0
+    },
+    "array-findlast": {
+      "baseline": "high",
+      "name": "Array findLast() and findLastIndex()",
+      "wpt_variants": 0
+    },
+    "array-flat": {
+      "baseline": "high",
+      "name": "Array flat() and flatMap()",
+      "wpt_variants": 0
+    },
+    "array-from": {
+      "baseline": "high",
+      "name": "Array.from()",
+      "wpt_variants": 0
+    },
+    "array-fromasync": {
+      "baseline": "high",
+      "name": "Array.fromAsync()",
+      "wpt_variants": 0
+    },
+    "array-group": {
+      "baseline": "high",
+      "name": "Array grouping",
+      "wpt_variants": 0
+    },
+    "array-includes": {
+      "baseline": "high",
+      "name": "Array includes()",
+      "wpt_variants": 0
+    },
+    "array-isarray": {
+      "baseline": "high",
+      "name": "Array.isArray()",
+      "wpt_variants": 0
+    },
+    "array-iteration-methods": {
+      "baseline": "high",
+      "name": "Array iteration methods",
+      "wpt_variants": 0
+    },
+    "array-iterators": {
+      "baseline": "high",
+      "name": "Array iterators",
+      "wpt_variants": 0
+    },
+    "array-of": {
+      "baseline": "high",
+      "name": "Array.of()",
+      "wpt_variants": 0
+    },
+    "array-splice": {
+      "baseline": "high",
+      "name": "Array splice()",
+      "wpt_variants": 0
+    },
+    "article": {
+      "baseline": "high",
+      "name": "<article>",
+      "wpt_variants": 0
+    },
+    "aside": {
+      "baseline": "high",
+      "name": "<aside>",
+      "wpt_variants": 0
+    },
+    "aspect-ratio": {
+      "baseline": "high",
+      "name": "aspect-ratio",
+      "wpt_variants": 285
+    },
+    "async-await": {
+      "baseline": "high",
+      "name": "Async functions",
+      "wpt_variants": 0
+    },
+    "async-clipboard": {
+      "baseline": "high",
+      "name": "Async clipboard",
+      "wpt_variants": 28
+    },
+    "async-generators": {
+      "baseline": "high",
+      "name": "Async generators",
+      "wpt_variants": 0
+    },
+    "async-iterable-streams": {
+      "baseline": "low",
+      "name": "Asynchronously iterable streams",
+      "wpt_variants": 4
+    },
+    "async-iterators": {
+      "baseline": "high",
+      "name": "Async iterators and the for await..of loop",
+      "wpt_variants": 0
+    },
+    "atomics-pause": {
+      "baseline": "low",
+      "name": "Atomics.pause()",
+      "wpt_variants": 0
+    },
+    "atomics-wait-async": {
+      "baseline": "low",
+      "name": "Atomics.waitAsync()",
+      "wpt_variants": 0
+    },
+    "attr": {
+      "baseline": "low",
+      "name": "attr()",
+      "wpt_variants": 52
+    },
+    "attr-contents": {
+      "baseline": "high",
+      "name": "attr() (content only)",
+      "wpt_variants": 92
+    },
+    "audio": {
+      "baseline": "high",
+      "name": "<audio>",
+      "wpt_variants": 31
+    },
+    "audio-worklet": {
+      "baseline": "high",
+      "name": "AudioWorklet",
+      "wpt_variants": 42
+    },
+    "autocorrect": {
+      "baseline": "low",
+      "name": "autocorrect",
+      "wpt_variants": 2
+    },
+    "autofocus": {
+      "baseline": "high",
+      "name": "autofocus",
+      "wpt_variants": 30
+    },
+    "autonomous-custom-elements": {
+      "baseline": "high",
+      "name": "Autonomous custom elements",
+      "wpt_variants": 100
+    },
+    "avif": {
+      "baseline": "high",
+      "name": "AVIF",
+      "wpt_variants": 2
+    },
+    "b": {
+      "baseline": "high",
+      "name": "<b>",
+      "wpt_variants": 2
+    },
+    "backdrop": {
+      "baseline": "high",
+      "name": "::backdrop",
+      "wpt_variants": 23
+    },
+    "backdrop-filter": {
+      "baseline": "low",
+      "name": "backdrop-filter",
+      "wpt_variants": 107
+    },
+    "background": {
+      "baseline": "high",
+      "name": "background",
+      "wpt_variants": 408
+    },
+    "background-blend-mode": {
+      "baseline": "high",
+      "name": "background-blend-mode",
+      "wpt_variants": 7
+    },
+    "background-clip": {
+      "baseline": "high",
+      "name": "background-clip",
+      "wpt_variants": 45
+    },
+    "background-clip-border-area": {
+      "baseline": "low",
+      "name": "background-clip: border-area",
+      "wpt_variants": 21
+    },
+    "background-color": {
+      "baseline": "high",
+      "name": "background-color",
+      "wpt_variants": 92
+    },
+    "background-image": {
+      "baseline": "high",
+      "name": "background-image",
+      "wpt_variants": 72
+    },
+    "background-origin": {
+      "baseline": "high",
+      "name": "background-origin",
+      "wpt_variants": 26
+    },
+    "background-position": {
+      "baseline": "high",
+      "name": "background-position",
+      "wpt_variants": 180
+    },
+    "background-repeat": {
+      "baseline": "high",
+      "name": "background-repeat",
+      "wpt_variants": 67
+    },
+    "background-size": {
+      "baseline": "high",
+      "name": "background-size",
+      "wpt_variants": 275
+    },
+    "barprop": {
+      "baseline": "high",
+      "name": "BarProp",
+      "wpt_variants": 2
+    },
+    "base": {
+      "baseline": "high",
+      "name": "<base>",
+      "wpt_variants": 57
+    },
+    "base64encodedecode": {
+      "baseline": "high",
+      "name": "Base64 encoding and decoding",
+      "wpt_variants": 2
+    },
+    "baseline-shift": {
+      "baseline": "low",
+      "name": "baseline-shift",
+      "wpt_variants": 13
+    },
+    "bdi": {
+      "baseline": "high",
+      "name": "<bdi>",
+      "wpt_variants": 17
+    },
+    "bdo": {
+      "baseline": "high",
+      "name": "<bdo>",
+      "wpt_variants": 4
+    },
+    "beacons": {
+      "baseline": "high",
+      "name": "Beacons",
+      "wpt_variants": 17
+    },
+    "before-after": {
+      "baseline": "high",
+      "name": "::before and ::after",
+      "wpt_variants": 7
+    },
+    "bigint": {
+      "baseline": "high",
+      "name": "BigInt",
+      "wpt_variants": 0
+    },
+    "bigint64array": {
+      "baseline": "high",
+      "name": "BigInt64Array",
+      "wpt_variants": 0
+    },
+    "blocking-render": {
+      "baseline": "low",
+      "name": "blocking=\"render\"",
+      "wpt_variants": 70
+    },
+    "blockquote": {
+      "baseline": "high",
+      "name": "<blockquote>",
+      "wpt_variants": 0
+    },
+    "bmp": {
+      "baseline": "high",
+      "name": "BMP",
+      "wpt_variants": 0
+    },
+    "body": {
+      "baseline": "high",
+      "name": "<body>",
+      "wpt_variants": 0
+    },
+    "border-image": {
+      "baseline": "high",
+      "name": "Border images",
+      "wpt_variants": 106
+    },
+    "border-radius": {
+      "baseline": "high",
+      "name": "border-radius",
+      "wpt_variants": 122
+    },
+    "borders": {
+      "baseline": "high",
+      "name": "Borders",
+      "wpt_variants": 1350
+    },
+    "box-shadow": {
+      "baseline": "high",
+      "name": "box-shadow",
+      "wpt_variants": 80
+    },
+    "box-sizing": {
+      "baseline": "high",
+      "name": "box-sizing",
+      "wpt_variants": 91
+    },
+    "br": {
+      "baseline": "high",
+      "name": "<br>",
+      "wpt_variants": 2
+    },
+    "broadcast-channel": {
+      "baseline": "high",
+      "name": "BroadcastChannel",
+      "wpt_variants": 27
+    },
+    "brotli": {
+      "baseline": "high",
+      "name": "Brotli compression",
+      "wpt_variants": 0
+    },
+    "button": {
+      "baseline": "high",
+      "name": "<button>",
+      "wpt_variants": 44
+    },
+    "calc": {
+      "baseline": "high",
+      "name": "calc()",
+      "wpt_variants": 78
+    },
+    "calc-constants": {
+      "baseline": "high",
+      "name": "calc() keywords",
+      "wpt_variants": 6
+    },
+    "canvas": {
+      "baseline": "high",
+      "name": "<canvas>",
+      "wpt_variants": 125
+    },
+    "canvas-2d": {
+      "baseline": "high",
+      "name": "2D canvas",
+      "wpt_variants": 1241
+    },
+    "canvas-2d-willreadfrequently": {
+      "baseline": "low",
+      "name": "willReadFrequently",
+      "wpt_variants": 0
+    },
+    "canvas-createconicgradient": {
+      "baseline": "high",
+      "name": "Canvas createConicGradient()",
+      "wpt_variants": 11
+    },
+    "canvas-reset": {
+      "baseline": "high",
+      "name": "Canvas reset()",
+      "wpt_variants": 111
+    },
+    "canvas-roundrect": {
+      "baseline": "high",
+      "name": "Canvas roundRect()",
+      "wpt_variants": 168
+    },
+    "cap": {
+      "baseline": "high",
+      "name": "cap unit",
+      "wpt_variants": 2
+    },
+    "capture-stream-canvas": {
+      "baseline": "high",
+      "name": "captureStream() for <canvas>",
+      "wpt_variants": 2
+    },
+    "caret-color": {
+      "baseline": "high",
+      "name": "caret-color",
+      "wpt_variants": 36
+    },
+    "cascade-layers": {
+      "baseline": "high",
+      "name": "Cascade layers",
+      "wpt_variants": 25
+    },
+    "case-insensitive-attributes": {
+      "baseline": "high",
+      "name": "Case-insensitive attribute selector",
+      "wpt_variants": 0
+    },
+    "ch": {
+      "baseline": "high",
+      "name": "ch unit",
+      "wpt_variants": 16
+    },
+    "change-event": {
+      "baseline": "high",
+      "name": "Change event",
+      "wpt_variants": 4
+    },
+    "channel-messaging": {
+      "baseline": "high",
+      "name": "Channel messaging",
+      "wpt_variants": 64
+    },
+    "charset": {
+      "baseline": "high",
+      "name": "@charset",
+      "wpt_variants": 71
+    },
+    "check-visibility": {
+      "baseline": "high",
+      "name": "checkVisibility()",
+      "wpt_variants": 1
+    },
+    "cite": {
+      "baseline": "high",
+      "name": "<cite>",
+      "wpt_variants": 0
+    },
+    "class-syntax": {
+      "baseline": "high",
+      "name": "Classes",
+      "wpt_variants": 0
+    },
+    "clip-path": {
+      "baseline": "high",
+      "name": "clip-path",
+      "wpt_variants": 188
+    },
+    "clip-path-animatable": {
+      "baseline": "high",
+      "name": "Animatable clipping paths",
+      "wpt_variants": 84
+    },
+    "clip-path-boxes": {
+      "baseline": "high",
+      "name": "Clip path boxes",
+      "wpt_variants": 15
+    },
+    "clipboard-events": {
+      "baseline": "high",
+      "name": "Clipboard events",
+      "wpt_variants": 6
+    },
+    "clipboard-supports": {
+      "baseline": "low",
+      "name": "ClipboardItem.supports()",
+      "wpt_variants": 0
+    },
+    "closewatcher": {
+      "baseline": "low",
+      "name": "CloseWatcher",
+      "wpt_variants": 73
+    },
+    "code": {
+      "baseline": "high",
+      "name": "<code>",
+      "wpt_variants": 0
+    },
+    "color": {
+      "baseline": "high",
+      "name": "Color",
+      "wpt_variants": 26
+    },
+    "color-function": {
+      "baseline": "high",
+      "name": "color()",
+      "wpt_variants": 66
+    },
+    "color-gamut": {
+      "baseline": "high",
+      "name": "color-gamut media query",
+      "wpt_variants": 5
+    },
+    "color-mix": {
+      "baseline": "high",
+      "name": "color-mix()",
+      "wpt_variants": 17
+    },
+    "color-scheme": {
+      "baseline": "high",
+      "name": "color-scheme",
+      "wpt_variants": 50
+    },
+    "colrv0": {
+      "baseline": "high",
+      "name": "COLRv0",
+      "wpt_variants": 0
+    },
+    "column-fill": {
+      "baseline": "high",
+      "name": "column-fill",
+      "wpt_variants": 225
+    },
+    "column-span": {
+      "baseline": "high",
+      "name": "column-span",
+      "wpt_variants": 197
+    },
+    "composed-ranges": {
+      "baseline": "low",
+      "name": "Selection composed ranges",
+      "wpt_variants": 6
+    },
+    "composition-events": {
+      "baseline": "high",
+      "name": "Composition events",
+      "wpt_variants": 0
+    },
+    "compression-streams": {
+      "baseline": "high",
+      "name": "Compression streams",
+      "wpt_variants": 78
+    },
+    "conic-gradients": {
+      "baseline": "high",
+      "name": "Conic gradients",
+      "wpt_variants": 18
+    },
+    "console": {
+      "baseline": "high",
+      "name": "Console",
+      "wpt_variants": 20
+    },
+    "constraint-validation": {
+      "baseline": "high",
+      "name": "Constraint validation API",
+      "wpt_variants": 72
+    },
+    "constructed-stylesheets": {
+      "baseline": "high",
+      "name": "Constructed stylesheets",
+      "wpt_variants": 15
+    },
+    "contain": {
+      "baseline": "high",
+      "name": "contain",
+      "wpt_variants": 14
+    },
+    "contain-inline-size": {
+      "baseline": "high",
+      "name": "Inline-size containment",
+      "wpt_variants": 17
+    },
+    "contain-intrinsic-size": {
+      "baseline": "high",
+      "name": "contain-intrinsic-size",
+      "wpt_variants": 59
+    },
+    "contain-layout": {
+      "baseline": "high",
+      "name": "Layout containment",
+      "wpt_variants": 74
+    },
+    "contain-paint": {
+      "baseline": "high",
+      "name": "Paint containment",
+      "wpt_variants": 84
+    },
+    "contain-size": {
+      "baseline": "high",
+      "name": "Size containment",
+      "wpt_variants": 97
+    },
+    "contain-style": {
+      "baseline": "high",
+      "name": "Style containment",
+      "wpt_variants": 47
+    },
+    "container-name-queries": {
+      "baseline": "low",
+      "name": "Name-only container queries",
+      "wpt_variants": 0
+    },
+    "container-queries": {
+      "baseline": "high",
+      "name": "Container queries (size)",
+      "wpt_variants": 156
+    },
+    "container-style-queries": {
+      "baseline": "low",
+      "name": "Container style queries",
+      "wpt_variants": 35
+    },
+    "content": {
+      "baseline": "high",
+      "name": "Content",
+      "wpt_variants": 140
+    },
+    "content-visibility": {
+      "baseline": "low",
+      "name": "content-visibility",
+      "wpt_variants": 284
+    },
+    "contenteditable": {
+      "baseline": "high",
+      "name": "contenteditable",
+      "wpt_variants": 23
+    },
+    "contenteditable-plaintextonly": {
+      "baseline": "low",
+      "name": "contenteditable=\"plaintext-only\"",
+      "wpt_variants": 1
+    },
+    "contrast-color": {
+      "baseline": "low",
+      "name": "contrast-color()",
+      "wpt_variants": 7
+    },
+    "cookie-enabled": {
+      "baseline": "low",
+      "name": "cookieEnabled",
+      "wpt_variants": 3
+    },
+    "cookies": {
+      "baseline": "high",
+      "name": "Cookies",
+      "wpt_variants": 77
+    },
+    "cors": {
+      "baseline": "high",
+      "name": "CORS",
+      "wpt_variants": 27
+    },
+    "counter-set": {
+      "baseline": "high",
+      "name": "counter-set",
+      "wpt_variants": 2
+    },
+    "counter-style": {
+      "baseline": "high",
+      "name": "@counter-style",
+      "wpt_variants": 85
+    },
+    "counters": {
+      "baseline": "high",
+      "name": "Counters (CSS)",
+      "wpt_variants": 344
+    },
+    "createimagebitmap": {
+      "baseline": "high",
+      "name": "createImageBitmap",
+      "wpt_variants": 28
+    },
+    "credential-management": {
+      "baseline": "high",
+      "name": "Credential management",
+      "wpt_variants": 14
+    },
+    "crisp-edges": {
+      "baseline": "low",
+      "name": "crisp-edges",
+      "wpt_variants": 50
+    },
+    "cross-document-view-transitions": {
+      "baseline": "low",
+      "name": "Cross-document view transitions",
+      "wpt_variants": 72
+    },
+    "csp": {
+      "baseline": "high",
+      "name": "Content Security Policy (CSP)",
+      "wpt_variants": 995
+    },
+    "css-escape": {
+      "baseline": "high",
+      "name": "CSS.escape()",
+      "wpt_variants": 1
+    },
+    "css-object-model": {
+      "baseline": "high",
+      "name": "CSS object model",
+      "wpt_variants": 51
+    },
+    "css-supports": {
+      "baseline": "high",
+      "name": "CSS.supports()",
+      "wpt_variants": 7
+    },
+    "css-typed-om": {
+      "baseline": "low",
+      "name": "CSS typed object model",
+      "wpt_variants": 171
+    },
+    "cubic-bezier-easing": {
+      "baseline": "high",
+      "name": "cubic-bezier() easing",
+      "wpt_variants": 6
+    },
+    "currentcolor": {
+      "baseline": "high",
+      "name": "currentColor",
+      "wpt_variants": 12
+    },
+    "custom-properties": {
+      "baseline": "high",
+      "name": "Custom properties",
+      "wpt_variants": 252
+    },
+    "data": {
+      "baseline": "high",
+      "name": "<data>",
+      "wpt_variants": 0
+    },
+    "data-urls": {
+      "baseline": "high",
+      "name": "Data URLs",
+      "wpt_variants": 17
+    },
+    "dataset": {
+      "baseline": "high",
+      "name": "Dataset",
+      "wpt_variants": 10
+    },
+    "date": {
+      "baseline": "high",
+      "name": "Date",
+      "wpt_variants": 0
+    },
+    "declarative-shadow-dom": {
+      "baseline": "high",
+      "name": "Declarative shadow DOM",
+      "wpt_variants": 58
+    },
+    "dedicated-workers": {
+      "baseline": "high",
+      "name": "Dedicated workers",
+      "wpt_variants": 157
+    },
+    "default": {
+      "baseline": "high",
+      "name": ":default",
+      "wpt_variants": 1
+    },
+    "del": {
+      "baseline": "high",
+      "name": "<del>",
+      "wpt_variants": 1
+    },
+    "description-list": {
+      "baseline": "high",
+      "name": "Description list",
+      "wpt_variants": 3
+    },
+    "destructuring": {
+      "baseline": "high",
+      "name": "Destructuring",
+      "wpt_variants": 0
+    },
+    "details": {
+      "baseline": "high",
+      "name": "<details>",
+      "wpt_variants": 38
+    },
+    "details-content": {
+      "baseline": "low",
+      "name": "::details-content",
+      "wpt_variants": 6
+    },
+    "details-name": {
+      "baseline": "low",
+      "name": "Mutually exclusive <details> elements",
+      "wpt_variants": 1
+    },
+    "device-orientation-events": {
+      "baseline": "high",
+      "name": "Device orientation events",
+      "wpt_variants": 39
+    },
+    "devicepixelratio": {
+      "baseline": "low",
+      "name": "devicePixelRatio",
+      "wpt_variants": 0
+    },
+    "dfn": {
+      "baseline": "high",
+      "name": "<dfn>",
+      "wpt_variants": 0
+    },
+    "dialog": {
+      "baseline": "high",
+      "name": "<dialog>",
+      "wpt_variants": 118
+    },
+    "dialog-closedby": {
+      "baseline": "low",
+      "name": "<dialog closedby>",
+      "wpt_variants": 8
+    },
+    "dir": {
+      "baseline": "high",
+      "name": "dir",
+      "wpt_variants": 0
+    },
+    "dir-pseudo": {
+      "baseline": "high",
+      "name": ":dir()",
+      "wpt_variants": 28
+    },
+    "dirname": {
+      "baseline": "high",
+      "name": "dirname",
+      "wpt_variants": 5
+    },
+    "display": {
+      "baseline": "high",
+      "name": "Display",
+      "wpt_variants": 30
+    },
+    "display-flow-root": {
+      "baseline": "high",
+      "name": "display: flow-root",
+      "wpt_variants": 4
+    },
+    "display-list-item": {
+      "baseline": "high",
+      "name": "display: list-item",
+      "wpt_variants": 2
+    },
+    "display-table": {
+      "baseline": "high",
+      "name": "display: table",
+      "wpt_variants": 390
+    },
+    "div": {
+      "baseline": "high",
+      "name": "<div>",
+      "wpt_variants": 1
+    },
+    "document-caretpositionfrompoint": {
+      "baseline": "low",
+      "name": "document.caretPositionFromPoint()",
+      "wpt_variants": 3
+    },
+    "dom": {
+      "baseline": "high",
+      "name": "DOM",
+      "wpt_variants": 0
+    },
+    "dom-geometry": {
+      "baseline": "high",
+      "name": "DOM Geometry",
+      "wpt_variants": 32
+    },
+    "dominant-baseline": {
+      "baseline": "high",
+      "name": "dominant-baseline",
+      "wpt_variants": 32
+    },
+    "domparser": {
+      "baseline": "high",
+      "name": "DOMParser",
+      "wpt_variants": 22
+    },
+    "download": {
+      "baseline": "high",
+      "name": "download",
+      "wpt_variants": 5
+    },
+    "draganddrop": {
+      "baseline": "high",
+      "name": "Drag and Drop",
+      "wpt_variants": 398
+    },
+    "dynamic-range": {
+      "baseline": "high",
+      "name": "dynamic-range media query",
+      "wpt_variants": 1
+    },
+    "element-from-point": {
+      "baseline": "high",
+      "name": "document.elementFromPoint() and document.elementsFromPoint()",
+      "wpt_variants": 33
+    },
+    "em": {
+      "baseline": "high",
+      "name": "<em>",
+      "wpt_variants": 0
+    },
+    "em-unit": {
+      "baseline": "high",
+      "name": "em unit",
+      "wpt_variants": 8
+    },
+    "embed": {
+      "baseline": "high",
+      "name": "<embed>",
+      "wpt_variants": 23
+    },
+    "empty": {
+      "baseline": "high",
+      "name": ":empty",
+      "wpt_variants": 2
+    },
+    "encrypted-media-extensions": {
+      "baseline": "high",
+      "name": "Encrypted media extensions",
+      "wpt_variants": 100
+    },
+    "enterkeyhint": {
+      "baseline": "high",
+      "name": "enterkeyhint",
+      "wpt_variants": 0
+    },
+    "error-cause": {
+      "baseline": "high",
+      "name": "Error cause",
+      "wpt_variants": 0
+    },
+    "event-timing": {
+      "baseline": "low",
+      "name": "Event timing performance entries",
+      "wpt_variants": 79
+    },
+    "events": {
+      "baseline": "high",
+      "name": "Events",
+      "wpt_variants": 112
+    },
+    "ex": {
+      "baseline": "high",
+      "name": "ex unit",
+      "wpt_variants": 6
+    },
+    "exp-functions": {
+      "baseline": "high",
+      "name": "Exponential functions (CSS)",
+      "wpt_variants": 6
+    },
+    "explicit-resource-management": {
+      "baseline": "low",
+      "name": "Explicit resource management",
+      "wpt_variants": 0
+    },
+    "exponentiation": {
+      "baseline": "high",
+      "name": "Exponentiation operator",
+      "wpt_variants": 0
+    },
+    "ext-blend-minmax": {
+      "baseline": "high",
+      "name": "EXT_blend_minmax WebGL extension",
+      "wpt_variants": 0
+    },
+    "ext-color-buffer-float": {
+      "baseline": "high",
+      "name": "EXT_color_buffer_float WebGL extension",
+      "wpt_variants": 0
+    },
+    "ext-color-buffer-half-float": {
+      "baseline": "high",
+      "name": "EXT_color_buffer_half_float WebGL extension",
+      "wpt_variants": 0
+    },
+    "ext-shader-texture-lod": {
+      "baseline": "high",
+      "name": "EXT_shader_texture_lod WebGL extension",
+      "wpt_variants": 0
+    },
+    "ext-srgb": {
+      "baseline": "high",
+      "name": "EXT_sRGB WebGL extension",
+      "wpt_variants": 0
+    },
+    "ext-texture-compression-rgtc": {
+      "baseline": "low",
+      "name": "EXT_texture_compression_rgtc WebGL extension",
+      "wpt_variants": 0
+    },
+    "ext-texture-filter-anisotropic": {
+      "baseline": "high",
+      "name": "EXT_texture_filter_anisotropic WebGL extension",
+      "wpt_variants": 0
+    },
+    "ext-texture-norm16": {
+      "baseline": "low",
+      "name": "EXT_texture_norm16 WebGL extension",
+      "wpt_variants": 0
+    },
+    "fetch": {
+      "baseline": "high",
+      "name": "Fetch",
+      "wpt_variants": 685
+    },
+    "fetch-priority": {
+      "baseline": "low",
+      "name": "Fetch priority",
+      "wpt_variants": 6
+    },
+    "fetch-request-streams": {
+      "baseline": "low",
+      "name": "Fetch upload streams",
+      "wpt_variants": 12
+    },
+    "field-sizing": {
+      "baseline": "low",
+      "name": "field-sizing",
+      "wpt_variants": 12
+    },
+    "fieldset": {
+      "baseline": "high",
+      "name": "<fieldset> and <legend>",
+      "wpt_variants": 122
+    },
+    "figure": {
+      "baseline": "high",
+      "name": "<figure> and <figcaption>",
+      "wpt_variants": 4
+    },
+    "file": {
+      "baseline": "high",
+      "name": "File API",
+      "wpt_variants": 129
+    },
+    "file-selector-button": {
+      "baseline": "high",
+      "name": "::file-selector-button",
+      "wpt_variants": 6
+    },
+    "filter": {
+      "baseline": "high",
+      "name": "filter",
+      "wpt_variants": 139
+    },
+    "first-letter": {
+      "baseline": "high",
+      "name": "::first-letter",
+      "wpt_variants": 51
+    },
+    "first-line": {
+      "baseline": "high",
+      "name": "::first-line",
+      "wpt_variants": 35
+    },
+    "fit-content": {
+      "baseline": "high",
+      "name": "fit-content",
+      "wpt_variants": 17
+    },
+    "fixed-positioning": {
+      "baseline": "high",
+      "name": "Fixed positioning",
+      "wpt_variants": 19
+    },
+    "flexbox": {
+      "baseline": "high",
+      "name": "Flexbox",
+      "wpt_variants": 1493
+    },
+    "flexbox-gap": {
+      "baseline": "high",
+      "name": "Flexbox gap",
+      "wpt_variants": 51
+    },
+    "float-clear": {
+      "baseline": "high",
+      "name": "float and clear",
+      "wpt_variants": 47
+    },
+    "float16array": {
+      "baseline": "low",
+      "name": "Float16Array",
+      "wpt_variants": 0
+    },
+    "focus-events": {
+      "baseline": "high",
+      "name": "Focus events",
+      "wpt_variants": 14
+    },
+    "focus-visible": {
+      "baseline": "high",
+      "name": ":focus-visible",
+      "wpt_variants": 52
+    },
+    "focus-within": {
+      "baseline": "high",
+      "name": ":focus-within",
+      "wpt_variants": 25
+    },
+    "font-display": {
+      "baseline": "high",
+      "name": "font-display",
+      "wpt_variants": 6
+    },
+    "font-face": {
+      "baseline": "high",
+      "name": "@font-face",
+      "wpt_variants": 33
+    },
+    "font-family": {
+      "baseline": "high",
+      "name": "font-family",
+      "wpt_variants": 58
+    },
+    "font-family-math": {
+      "baseline": "low",
+      "name": "Math font family",
+      "wpt_variants": 0
+    },
+    "font-family-system": {
+      "baseline": "high",
+      "name": "System font",
+      "wpt_variants": 8
+    },
+    "font-feature-settings": {
+      "baseline": "high",
+      "name": "font-feature-settings",
+      "wpt_variants": 12
+    },
+    "font-kerning": {
+      "baseline": "high",
+      "name": "font-kerning",
+      "wpt_variants": 11
+    },
+    "font-loading": {
+      "baseline": "high",
+      "name": "Font loading",
+      "wpt_variants": 40
+    },
+    "font-metric-overrides": {
+      "baseline": "low",
+      "name": "Font metric overrides",
+      "wpt_variants": 4
+    },
+    "font-optical-sizing": {
+      "baseline": "high",
+      "name": "font-optical-sizing",
+      "wpt_variants": 5
+    },
+    "font-palette": {
+      "baseline": "high",
+      "name": "font-palette",
+      "wpt_variants": 58
+    },
+    "font-shorthand": {
+      "baseline": "high",
+      "name": "Font shorthand",
+      "wpt_variants": 63
+    },
+    "font-size": {
+      "baseline": "high",
+      "name": "font-size",
+      "wpt_variants": 131
+    },
+    "font-size-adjust": {
+      "baseline": "low",
+      "name": "font-size-adjust",
+      "wpt_variants": 31
+    },
+    "font-stretch": {
+      "baseline": "high",
+      "name": "font-stretch",
+      "wpt_variants": 22
+    },
+    "font-style": {
+      "baseline": "high",
+      "name": "font-style",
+      "wpt_variants": 36
+    },
+    "font-synthesis": {
+      "baseline": "high",
+      "name": "font-synthesis",
+      "wpt_variants": 11
+    },
+    "font-synthesis-small-caps": {
+      "baseline": "high",
+      "name": "font-synthesis-small-caps",
+      "wpt_variants": 6
+    },
+    "font-synthesis-style": {
+      "baseline": "high",
+      "name": "font-synthesis-style",
+      "wpt_variants": 7
+    },
+    "font-synthesis-weight": {
+      "baseline": "high",
+      "name": "font-synthesis-weight",
+      "wpt_variants": 7
+    },
+    "font-variant": {
+      "baseline": "high",
+      "name": "font-variant",
+      "wpt_variants": 9
+    },
+    "font-variant-alternates": {
+      "baseline": "high",
+      "name": "font-variant-alternates",
+      "wpt_variants": 24
+    },
+    "font-variant-caps": {
+      "baseline": "high",
+      "name": "font-variant-caps",
+      "wpt_variants": 12
+    },
+    "font-variant-east-asian": {
+      "baseline": "high",
+      "name": "font-variant-east-asian",
+      "wpt_variants": 14
+    },
+    "font-variant-ligatures": {
+      "baseline": "high",
+      "name": "font-variant-ligatures",
+      "wpt_variants": 16
+    },
+    "font-variant-numeric": {
+      "baseline": "high",
+      "name": "font-variant-numeric",
+      "wpt_variants": 13
+    },
+    "font-variation-settings": {
+      "baseline": "high",
+      "name": "font-variation-settings",
+      "wpt_variants": 15
+    },
+    "font-weight": {
+      "baseline": "high",
+      "name": "font-weight",
+      "wpt_variants": 41
+    },
+    "forced-colors": {
+      "baseline": "high",
+      "name": "Forced colors",
+      "wpt_variants": 70
+    },
+    "form": {
+      "baseline": "high",
+      "name": "<form>",
+      "wpt_variants": 87
+    },
+    "form-associated-custom-elements": {
+      "baseline": "high",
+      "name": "Form-associated custom elements",
+      "wpt_variants": 31
+    },
+    "form-validity-pseudos": {
+      "baseline": "high",
+      "name": "Form validity pseudo-classes",
+      "wpt_variants": 11
+    },
+    "functions": {
+      "baseline": "high",
+      "name": "Functions",
+      "wpt_variants": 0
+    },
+    "gamepad": {
+      "baseline": "high",
+      "name": "Gamepad",
+      "wpt_variants": 10
+    },
+    "generators": {
+      "baseline": "high",
+      "name": "Generators",
+      "wpt_variants": 0
+    },
+    "geolocation": {
+      "baseline": "high",
+      "name": "Geolocation API",
+      "wpt_variants": 24
+    },
+    "get-computed-style": {
+      "baseline": "high",
+      "name": "getComputedStyle()",
+      "wpt_variants": 22
+    },
+    "getallrecords": {
+      "baseline": "low",
+      "name": "IndexedDB getAllRecords()",
+      "wpt_variants": 8
+    },
+    "gethtml": {
+      "baseline": "low",
+      "name": "getHTML()",
+      "wpt_variants": 2
+    },
+    "getorinsert": {
+      "baseline": "low",
+      "name": "Map getOrInsert()",
+      "wpt_variants": 0
+    },
+    "gif": {
+      "baseline": "high",
+      "name": "GIF",
+      "wpt_variants": 0
+    },
+    "globalthis": {
+      "baseline": "high",
+      "name": "globalThis",
+      "wpt_variants": 0
+    },
+    "gpc": {
+      "baseline": "low",
+      "name": "Global privacy control",
+      "wpt_variants": 7
+    },
+    "gradient-interpolation": {
+      "baseline": "high",
+      "name": "Gradient interpolation",
+      "wpt_variants": 3
+    },
+    "gradients": {
+      "baseline": "high",
+      "name": "Gradients",
+      "wpt_variants": 67
+    },
+    "grid": {
+      "baseline": "high",
+      "name": "Grid",
+      "wpt_variants": 1351
+    },
+    "grid-animation": {
+      "baseline": "high",
+      "name": "Grid animation",
+      "wpt_variants": 15
+    },
+    "hardware-concurrency": {
+      "baseline": "high",
+      "name": "hardwareConcurrency",
+      "wpt_variants": 3
+    },
+    "has": {
+      "baseline": "high",
+      "name": ":has()",
+      "wpt_variants": 99
+    },
+    "hashbang-comments": {
+      "baseline": "high",
+      "name": "Hashbang comments",
+      "wpt_variants": 0
+    },
+    "hashchange": {
+      "baseline": "high",
+      "name": "hashchange",
+      "wpt_variants": 17
+    },
+    "head": {
+      "baseline": "high",
+      "name": "<head>",
+      "wpt_variants": 0
+    },
+    "header-footer": {
+      "baseline": "high",
+      "name": "<header> and <footer>",
+      "wpt_variants": 0
+    },
+    "headings": {
+      "baseline": "high",
+      "name": "<h1> through <h6>",
+      "wpt_variants": 1
+    },
+    "hgroup": {
+      "baseline": "high",
+      "name": "<hgroup>",
+      "wpt_variants": 0
+    },
+    "highlight": {
+      "baseline": "low",
+      "name": "Custom highlights",
+      "wpt_variants": 145
+    },
+    "highlightsfrompoint": {
+      "baseline": "low",
+      "name": "Custom highlights from point",
+      "wpt_variants": 3
+    },
+    "history": {
+      "baseline": "high",
+      "name": "History",
+      "wpt_variants": 124
+    },
+    "host": {
+      "baseline": "high",
+      "name": "Host",
+      "wpt_variants": 42
+    },
+    "hr": {
+      "baseline": "high",
+      "name": "<hr>",
+      "wpt_variants": 8
+    },
+    "hsl": {
+      "baseline": "high",
+      "name": "HSL",
+      "wpt_variants": 50
+    },
+    "hsts": {
+      "baseline": "high",
+      "name": "HTTP Strict Transport Security",
+      "wpt_variants": 1
+    },
+    "html": {
+      "baseline": "high",
+      "name": "<html>",
+      "wpt_variants": 0
+    },
+    "http-authentication": {
+      "baseline": "high",
+      "name": "HTTP authentication",
+      "wpt_variants": 19
+    },
+    "http11": {
+      "baseline": "high",
+      "name": "HTTP/1.1",
+      "wpt_variants": 0
+    },
+    "http2": {
+      "baseline": "high",
+      "name": "HTTP/2",
+      "wpt_variants": 3
+    },
+    "http3": {
+      "baseline": "low",
+      "name": "HTTP/3",
+      "wpt_variants": 0
+    },
+    "hwb": {
+      "baseline": "high",
+      "name": "HWB",
+      "wpt_variants": 5
+    },
+    "hyphenate-character": {
+      "baseline": "high",
+      "name": "Hyphenate character",
+      "wpt_variants": 5
+    },
+    "hyphenate-limit-chars": {
+      "baseline": "low",
+      "name": "Hyphenate limit chars",
+      "wpt_variants": 1
+    },
+    "hyphens": {
+      "baseline": "high",
+      "name": "Hyphenation",
+      "wpt_variants": 40
+    },
+    "i": {
+      "baseline": "high",
+      "name": "<i>",
+      "wpt_variants": 0
+    },
+    "ic": {
+      "baseline": "high",
+      "name": "ic unit",
+      "wpt_variants": 13
+    },
+    "iframe": {
+      "baseline": "high",
+      "name": "<iframe>",
+      "wpt_variants": 57
+    },
+    "iframe-sandbox": {
+      "baseline": "high",
+      "name": "Sandboxed iframes",
+      "wpt_variants": 101
+    },
+    "iframe-srcdoc": {
+      "baseline": "high",
+      "name": "srcdoc",
+      "wpt_variants": 13
+    },
+    "image-maps": {
+      "baseline": "high",
+      "name": "Image maps",
+      "wpt_variants": 14
+    },
+    "image-orientation": {
+      "baseline": "high",
+      "name": "image-orientation",
+      "wpt_variants": 44
+    },
+    "image-rendering": {
+      "baseline": "high",
+      "name": "image-rendering",
+      "wpt_variants": 5
+    },
+    "image-set": {
+      "baseline": "high",
+      "name": "image-set()",
+      "wpt_variants": 41
+    },
+    "imagebitmaprenderingcontext": {
+      "baseline": "high",
+      "name": "ImageBitmapRenderingContext",
+      "wpt_variants": 15
+    },
+    "img": {
+      "baseline": "high",
+      "name": "<img>",
+      "wpt_variants": 71
+    },
+    "import": {
+      "baseline": "high",
+      "name": "@import",
+      "wpt_variants": 36
+    },
+    "import-maps": {
+      "baseline": "high",
+      "name": "Import maps",
+      "wpt_variants": 59
+    },
+    "import-maps-multiple": {
+      "baseline": "low",
+      "name": "Multiple import maps",
+      "wpt_variants": 0
+    },
+    "indeterminate": {
+      "baseline": "high",
+      "name": ":indeterminate",
+      "wpt_variants": 6
+    },
+    "indexeddb": {
+      "baseline": "high",
+      "name": "IndexedDB",
+      "wpt_variants": 823
+    },
+    "individual-transforms": {
+      "baseline": "high",
+      "name": "Individual transform properties",
+      "wpt_variants": 26
+    },
+    "inert": {
+      "baseline": "high",
+      "name": "inert",
+      "wpt_variants": 30
+    },
+    "inherit-value": {
+      "baseline": "high",
+      "name": "inherit",
+      "wpt_variants": 8
+    },
+    "initial-value": {
+      "baseline": "high",
+      "name": "initial",
+      "wpt_variants": 2
+    },
+    "input": {
+      "baseline": "high",
+      "name": "<input>",
+      "wpt_variants": 91
+    },
+    "input-button": {
+      "baseline": "high",
+      "name": "<input type=\"button\">",
+      "wpt_variants": 2
+    },
+    "input-checkbox": {
+      "baseline": "high",
+      "name": "<input type=\"checkbox\">",
+      "wpt_variants": 28
+    },
+    "input-date-time": {
+      "baseline": "high",
+      "name": "Date and time <input> types",
+      "wpt_variants": 25
+    },
+    "input-email-tel-url": {
+      "baseline": "high",
+      "name": "Email, telephone, and URL <input> types",
+      "wpt_variants": 5
+    },
+    "input-event": {
+      "baseline": "high",
+      "name": "input (event)",
+      "wpt_variants": 0
+    },
+    "input-file": {
+      "baseline": "high",
+      "name": "<input type=\"file\">",
+      "wpt_variants": 6
+    },
+    "input-file-multiple": {
+      "baseline": "high",
+      "name": "<input type=\"file\" multiple>",
+      "wpt_variants": 1
+    },
+    "input-file-webkitdirectory": {
+      "baseline": "low",
+      "name": "<input type=\"file\" webkitdirectory>",
+      "wpt_variants": 1
+    },
+    "input-hidden": {
+      "baseline": "high",
+      "name": "<input type=\"hidden\">",
+      "wpt_variants": 2
+    },
+    "input-image": {
+      "baseline": "high",
+      "name": "<input type=\"image\">",
+      "wpt_variants": 3
+    },
+    "input-number": {
+      "baseline": "high",
+      "name": "<input type=\"number\">",
+      "wpt_variants": 10
+    },
+    "input-password": {
+      "baseline": "high",
+      "name": "<input type=\"password\">",
+      "wpt_variants": 3
+    },
+    "input-radio": {
+      "baseline": "high",
+      "name": "<input type=\"radio\">",
+      "wpt_variants": 18
+    },
+    "input-range": {
+      "baseline": "high",
+      "name": "<input type=\"range\">",
+      "wpt_variants": 20
+    },
+    "input-reset": {
+      "baseline": "high",
+      "name": "<input type=\"reset\">",
+      "wpt_variants": 1
+    },
+    "input-selectors": {
+      "baseline": "high",
+      "name": "Input selectors",
+      "wpt_variants": 10
+    },
+    "input-submit": {
+      "baseline": "high",
+      "name": "<input type=\"submit\">",
+      "wpt_variants": 2
+    },
+    "inputmode": {
+      "baseline": "high",
+      "name": "inputmode",
+      "wpt_variants": 0
+    },
+    "ins": {
+      "baseline": "high",
+      "name": "<ins>",
+      "wpt_variants": 1
+    },
+    "interaction": {
+      "baseline": "high",
+      "name": "Interaction media queries",
+      "wpt_variants": 0
+    },
+    "intersection-observer": {
+      "baseline": "high",
+      "name": "Intersection observer",
+      "wpt_variants": 120
+    },
+    "intl": {
+      "baseline": "high",
+      "name": "Intl",
+      "wpt_variants": 0
+    },
+    "intl-display-names": {
+      "baseline": "high",
+      "name": "Intl.DisplayNames",
+      "wpt_variants": 0
+    },
+    "intl-duration-format": {
+      "baseline": "low",
+      "name": "Intl.DurationFormat",
+      "wpt_variants": 0
+    },
+    "intl-list-format": {
+      "baseline": "high",
+      "name": "Intl.ListFormat",
+      "wpt_variants": 0
+    },
+    "intl-locale": {
+      "baseline": "high",
+      "name": "Intl.Locale",
+      "wpt_variants": 0
+    },
+    "intl-locale-info": {
+      "baseline": "low",
+      "name": "Intl.Locale info",
+      "wpt_variants": 0
+    },
+    "intl-plural-rules": {
+      "baseline": "high",
+      "name": "Intl.PluralRules",
+      "wpt_variants": 0
+    },
+    "intl-relative-time-format": {
+      "baseline": "high",
+      "name": "Intl.RelativeTimeFormat",
+      "wpt_variants": 0
+    },
+    "intl-segmenter": {
+      "baseline": "high",
+      "name": "Intl.Segmenter",
+      "wpt_variants": 0
+    },
+    "invoker-commands": {
+      "baseline": "low",
+      "name": "Invoker commands",
+      "wpt_variants": 35
+    },
+    "is": {
+      "baseline": "high",
+      "name": ":is()",
+      "wpt_variants": 14
+    },
+    "is-secure-context": {
+      "baseline": "high",
+      "name": "isSecureContext",
+      "wpt_variants": 14
+    },
+    "isolation": {
+      "baseline": "high",
+      "name": "isolation",
+      "wpt_variants": 6
+    },
+    "iterator-concat": {
+      "baseline": "low",
+      "name": "Iterator.concat()",
+      "wpt_variants": 0
+    },
+    "iterator-includes": {
+      "baseline": "low",
+      "name": "Iterator includes()",
+      "wpt_variants": 0
+    },
+    "iterator-join": {
+      "baseline": "low",
+      "name": "Iterator join()",
+      "wpt_variants": 0
+    },
+    "iterator-methods": {
+      "baseline": "low",
+      "name": "Iterator methods",
+      "wpt_variants": 0
+    },
+    "iterator-zip-zipkeyed": {
+      "baseline": "low",
+      "name": "Iterator.zip() and Iterator.zipKeyed()",
+      "wpt_variants": 0
+    },
+    "iterators": {
+      "baseline": "high",
+      "name": "Iterators and the for...of loop",
+      "wpt_variants": 0
+    },
+    "javascript": {
+      "baseline": "high",
+      "name": "JavaScript (initial core language support)",
+      "wpt_variants": 0
+    },
+    "jpeg": {
+      "baseline": "high",
+      "name": "JPEG",
+      "wpt_variants": 0
+    },
+    "js-modules": {
+      "baseline": "high",
+      "name": "JavaScript modules",
+      "wpt_variants": 147
+    },
+    "js-modules-service-workers": {
+      "baseline": "low",
+      "name": "JavaScript modules in service workers",
+      "wpt_variants": 2
+    },
+    "js-modules-shared-workers": {
+      "baseline": "low",
+      "name": "JavaScript modules in shared workers",
+      "wpt_variants": 11
+    },
+    "js-modules-workers": {
+      "baseline": "high",
+      "name": "JavaScript modules in workers",
+      "wpt_variants": 19
+    },
+    "json": {
+      "baseline": "high",
+      "name": "JSON",
+      "wpt_variants": 0
+    },
+    "json-modules": {
+      "baseline": "low",
+      "name": "JSON import attributes",
+      "wpt_variants": 0
+    },
+    "json-raw": {
+      "baseline": "low",
+      "name": "JSON source text access",
+      "wpt_variants": 0
+    },
+    "kbd": {
+      "baseline": "high",
+      "name": "<kbd>",
+      "wpt_variants": 0
+    },
+    "keyboard-events": {
+      "baseline": "high",
+      "name": "Keyboard events",
+      "wpt_variants": 13
+    },
+    "lab": {
+      "baseline": "high",
+      "name": "Lab and LCH",
+      "wpt_variants": 22
+    },
+    "label": {
+      "baseline": "high",
+      "name": "<label>",
+      "wpt_variants": 13
+    },
+    "lang": {
+      "baseline": "high",
+      "name": ":lang()",
+      "wpt_variants": 83
+    },
+    "lang-attr": {
+      "baseline": "high",
+      "name": "lang",
+      "wpt_variants": 20
+    },
+    "language": {
+      "baseline": "high",
+      "name": "Language",
+      "wpt_variants": 3
+    },
+    "largest-contentful-paint": {
+      "baseline": "low",
+      "name": "Largest contentful paint (LCP) performance entries",
+      "wpt_variants": 76
+    },
+    "layout-direction-override": {
+      "baseline": "high",
+      "name": "Layout direction override",
+      "wpt_variants": 263
+    },
+    "let-const": {
+      "baseline": "high",
+      "name": "Let and const",
+      "wpt_variants": 0
+    },
+    "letter-spacing": {
+      "baseline": "high",
+      "name": "letter-spacing",
+      "wpt_variants": 119
+    },
+    "lh": {
+      "baseline": "high",
+      "name": "lh unit",
+      "wpt_variants": 9
+    },
+    "light-dark": {
+      "baseline": "high",
+      "name": "light-dark()",
+      "wpt_variants": 7
+    },
+    "light-dark-image": {
+      "baseline": "low",
+      "name": "light-dark() image values",
+      "wpt_variants": 0
+    },
+    "line-break": {
+      "baseline": "high",
+      "name": "line-break",
+      "wpt_variants": 177
+    },
+    "line-height": {
+      "baseline": "high",
+      "name": "line-height",
+      "wpt_variants": 111
+    },
+    "linear-easing": {
+      "baseline": "high",
+      "name": "linear() easing",
+      "wpt_variants": 5
+    },
+    "link": {
+      "baseline": "high",
+      "name": "<link>",
+      "wpt_variants": 66
+    },
+    "link-rel-dns-prefetch": {
+      "baseline": "low",
+      "name": "<link rel=\"dns-prefetch\">",
+      "wpt_variants": 0
+    },
+    "link-rel-expect": {
+      "baseline": "low",
+      "name": "<link rel=\"expect\">",
+      "wpt_variants": 12
+    },
+    "link-rel-preconnect": {
+      "baseline": "high",
+      "name": "<link rel=\"preconnect\">",
+      "wpt_variants": 2
+    },
+    "link-rel-preload": {
+      "baseline": "high",
+      "name": "<link rel=\"preload\">",
+      "wpt_variants": 53
+    },
+    "link-selectors": {
+      "baseline": "high",
+      "name": "Link selectors",
+      "wpt_variants": 18
+    },
+    "list-elements": {
+      "baseline": "high",
+      "name": "<ol>, <ul>, and <li>",
+      "wpt_variants": 69
+    },
+    "list-style": {
+      "baseline": "high",
+      "name": "List style",
+      "wpt_variants": 172
+    },
+    "loading-lazy": {
+      "baseline": "high",
+      "name": "Lazy-loading images and iframes",
+      "wpt_variants": 81
+    },
+    "localstorage": {
+      "baseline": "high",
+      "name": "localStorage and sessionStorage",
+      "wpt_variants": 59
+    },
+    "location": {
+      "baseline": "high",
+      "name": "Location",
+      "wpt_variants": 66
+    },
+    "logical-assignments": {
+      "baseline": "high",
+      "name": "Logical assignments",
+      "wpt_variants": 0
+    },
+    "logical-properties": {
+      "baseline": "high",
+      "name": "Logical properties",
+      "wpt_variants": 92
+    },
+    "main": {
+      "baseline": "high",
+      "name": "<main>",
+      "wpt_variants": 0
+    },
+    "map": {
+      "baseline": "high",
+      "name": "Map (initial support)",
+      "wpt_variants": 0
+    },
+    "margin": {
+      "baseline": "high",
+      "name": "margin",
+      "wpt_variants": 455
+    },
+    "mark": {
+      "baseline": "high",
+      "name": "<mark>",
+      "wpt_variants": 0
+    },
+    "marker": {
+      "baseline": "low",
+      "name": "::marker",
+      "wpt_variants": 80
+    },
+    "mask-type": {
+      "baseline": "high",
+      "name": "mask-type",
+      "wpt_variants": 6
+    },
+    "masks": {
+      "baseline": "high",
+      "name": "Masks",
+      "wpt_variants": 150
+    },
+    "matchmedia": {
+      "baseline": "high",
+      "name": "matchMedia",
+      "wpt_variants": 12
+    },
+    "math-sum-precise": {
+      "baseline": "low",
+      "name": "Math.sumPrecise()",
+      "wpt_variants": 0
+    },
+    "mathml": {
+      "baseline": "high",
+      "name": "MathML",
+      "wpt_variants": 655
+    },
+    "media-capabilities": {
+      "baseline": "high",
+      "name": "Media capabilities",
+      "wpt_variants": 12
+    },
+    "media-capture": {
+      "baseline": "high",
+      "name": "Media capture",
+      "wpt_variants": 60
+    },
+    "media-playback-quality": {
+      "baseline": "high",
+      "name": "Media playback quality",
+      "wpt_variants": 1
+    },
+    "media-pseudos": {
+      "baseline": "low",
+      "name": "Media element pseudo-classes",
+      "wpt_variants": 9
+    },
+    "media-queries": {
+      "baseline": "high",
+      "name": "Media queries",
+      "wpt_variants": 50
+    },
+    "media-query-range-syntax": {
+      "baseline": "high",
+      "name": "Media query range syntax",
+      "wpt_variants": 3
+    },
+    "mediastream-recording": {
+      "baseline": "high",
+      "name": "MediaStream recording",
+      "wpt_variants": 120
+    },
+    "menu": {
+      "baseline": "high",
+      "name": "<menu>",
+      "wpt_variants": 0
+    },
+    "messageerror": {
+      "baseline": "high",
+      "name": "messageerror",
+      "wpt_variants": 2
+    },
+    "meta": {
+      "baseline": "high",
+      "name": "<meta>",
+      "wpt_variants": 27
+    },
+    "meta-refresh": {
+      "baseline": "high",
+      "name": "Meta refresh",
+      "wpt_variants": 0
+    },
+    "meter": {
+      "baseline": "high",
+      "name": "<meter>",
+      "wpt_variants": 8
+    },
+    "min-max-clamp": {
+      "baseline": "high",
+      "name": "min(), max(), and clamp()",
+      "wpt_variants": 36
+    },
+    "min-max-content": {
+      "baseline": "high",
+      "name": "min-content and max-content",
+      "wpt_variants": 63
+    },
+    "min-max-width-height": {
+      "baseline": "high",
+      "name": "Min and max width and height",
+      "wpt_variants": 6
+    },
+    "mix-blend-mode": {
+      "baseline": "high",
+      "name": "mix-blend-mode",
+      "wpt_variants": 61
+    },
+    "mixed-content": {
+      "baseline": "high",
+      "name": "Mixed content handling",
+      "wpt_variants": 389
+    },
+    "modal": {
+      "baseline": "high",
+      "name": ":modal",
+      "wpt_variants": 2
+    },
+    "modulepreload": {
+      "baseline": "high",
+      "name": "<link rel=\"modulepreload\">",
+      "wpt_variants": 14
+    },
+    "motion-path": {
+      "baseline": "high",
+      "name": "Motion path",
+      "wpt_variants": 158
+    },
+    "mouse-events": {
+      "baseline": "high",
+      "name": "Mouse events",
+      "wpt_variants": 52
+    },
+    "multi-column": {
+      "baseline": "high",
+      "name": "Multi-column layout",
+      "wpt_variants": 231
+    },
+    "mutationobserver": {
+      "baseline": "high",
+      "name": "MutationObserver",
+      "wpt_variants": 18
+    },
+    "named-color": {
+      "baseline": "high",
+      "name": "Named colors",
+      "wpt_variants": 3
+    },
+    "namespace": {
+      "baseline": "high",
+      "name": "@namespace",
+      "wpt_variants": 131
+    },
+    "nav": {
+      "baseline": "high",
+      "name": "<nav>",
+      "wpt_variants": 0
+    },
+    "navigation": {
+      "baseline": "low",
+      "name": "Navigation API",
+      "wpt_variants": 533
+    },
+    "navigation-precommit-handlers": {
+      "baseline": "low",
+      "name": "Navigation precommit handlers",
+      "wpt_variants": 0
+    },
+    "navigation-timing": {
+      "baseline": "high",
+      "name": "Navigation timing performance entries",
+      "wpt_variants": 62
+    },
+    "navigator": {
+      "baseline": "high",
+      "name": "Navigator",
+      "wpt_variants": 0
+    },
+    "nesting": {
+      "baseline": "high",
+      "name": "Nesting",
+      "wpt_variants": 52
+    },
+    "not": {
+      "baseline": "high",
+      "name": ":not()",
+      "wpt_variants": 11
+    },
+    "notifications-apps": {
+      "baseline": "high",
+      "name": "Notifications from service workers and installed apps",
+      "wpt_variants": 7
+    },
+    "nth-child": {
+      "baseline": "high",
+      "name": ":nth-child()",
+      "wpt_variants": 7
+    },
+    "nth-child-of": {
+      "baseline": "high",
+      "name": ":nth-child() of <selector>",
+      "wpt_variants": 69
+    },
+    "nth-of-type": {
+      "baseline": "high",
+      "name": ":nth-of-type() pseudo-classes",
+      "wpt_variants": 16
+    },
+    "nullish-coalescing": {
+      "baseline": "high",
+      "name": "Nullish coalescing",
+      "wpt_variants": 0
+    },
+    "number": {
+      "baseline": "high",
+      "name": "Math and numbers",
+      "wpt_variants": 0
+    },
+    "numeric-factory-functions": {
+      "baseline": "low",
+      "name": "Numeric factory functions",
+      "wpt_variants": 4
+    },
+    "numeric-separators": {
+      "baseline": "high",
+      "name": "Numeric separators",
+      "wpt_variants": 0
+    },
+    "object": {
+      "baseline": "high",
+      "name": "<object>",
+      "wpt_variants": 28
+    },
+    "object-fit": {
+      "baseline": "high",
+      "name": "object-fit",
+      "wpt_variants": 142
+    },
+    "object-hasown": {
+      "baseline": "high",
+      "name": "Object.hasOwn()",
+      "wpt_variants": 0
+    },
+    "object-object": {
+      "baseline": "high",
+      "name": "Object",
+      "wpt_variants": 0
+    },
+    "object-position": {
+      "baseline": "high",
+      "name": "object-position",
+      "wpt_variants": 23
+    },
+    "oes-element-index-uint": {
+      "baseline": "high",
+      "name": "OES_element_index_uint WebGL extension",
+      "wpt_variants": 0
+    },
+    "oes-fbo-render-mipmap": {
+      "baseline": "high",
+      "name": "OES_fbo_render_mipmap WebGL extension",
+      "wpt_variants": 0
+    },
+    "oes-standard-derivatives": {
+      "baseline": "high",
+      "name": "OES_standard_derivatives WebGL extension",
+      "wpt_variants": 0
+    },
+    "oes-texture-float": {
+      "baseline": "high",
+      "name": "OES_texture_float WebGL extension",
+      "wpt_variants": 0
+    },
+    "oes-texture-float-linear": {
+      "baseline": "high",
+      "name": "OES_texture_float_linear WebGL extension",
+      "wpt_variants": 0
+    },
+    "oes-texture-half-float": {
+      "baseline": "high",
+      "name": "OES_texture_half_float WebGL extension",
+      "wpt_variants": 0
+    },
+    "oes-texture-half-float-linear": {
+      "baseline": "high",
+      "name": "OES_texture_half_float_linear WebGL extension",
+      "wpt_variants": 0
+    },
+    "oes-vertex-array-object": {
+      "baseline": "high",
+      "name": "OES_vertex_array_object WebGL extension",
+      "wpt_variants": 0
+    },
+    "offline-audio-context": {
+      "baseline": "high",
+      "name": "OfflineAudioContext",
+      "wpt_variants": 11
+    },
+    "offscreen-canvas": {
+      "baseline": "high",
+      "name": "Offscreen canvas",
+      "wpt_variants": 1419
+    },
+    "oklab": {
+      "baseline": "high",
+      "name": "Oklab and OkLCh",
+      "wpt_variants": 28
+    },
+    "online": {
+      "baseline": "high",
+      "name": "Online status",
+      "wpt_variants": 4
+    },
+    "opacity": {
+      "baseline": "high",
+      "name": "opacity",
+      "wpt_variants": 19
+    },
+    "opacity-svg": {
+      "baseline": "high",
+      "name": "Opacity (SVG)",
+      "wpt_variants": 11
+    },
+    "open-pseudo": {
+      "baseline": "low",
+      "name": ":open",
+      "wpt_variants": 6
+    },
+    "optional-catch-binding": {
+      "baseline": "high",
+      "name": "Optional catch binding",
+      "wpt_variants": 0
+    },
+    "origin-private-file-system": {
+      "baseline": "high",
+      "name": "Origin private file system",
+      "wpt_variants": 5
+    },
+    "outline": {
+      "baseline": "high",
+      "name": "outline",
+      "wpt_variants": 37
+    },
+    "outlines": {
+      "baseline": "high",
+      "name": "Outlines",
+      "wpt_variants": 158
+    },
+    "output": {
+      "baseline": "high",
+      "name": "<output>",
+      "wpt_variants": 2
+    },
+    "overflow": {
+      "baseline": "high",
+      "name": "Overflow media queries",
+      "wpt_variants": 1
+    },
+    "overflow-anchor": {
+      "baseline": "low",
+      "name": "overflow-anchor",
+      "wpt_variants": 8
+    },
+    "overflow-clip": {
+      "baseline": "high",
+      "name": "overflow: clip",
+      "wpt_variants": 23
+    },
+    "overflow-shorthand": {
+      "baseline": "high",
+      "name": "overflow",
+      "wpt_variants": 69
+    },
+    "overflow-wrap": {
+      "baseline": "high",
+      "name": "overflow-wrap",
+      "wpt_variants": 67
+    },
+    "p": {
+      "baseline": "high",
+      "name": "<p>",
+      "wpt_variants": 1
+    },
+    "padding": {
+      "baseline": "high",
+      "name": "padding",
+      "wpt_variants": 359
+    },
+    "page-breaks": {
+      "baseline": "high",
+      "name": "Page breaks",
+      "wpt_variants": 2
+    },
+    "page-setup": {
+      "baseline": "low",
+      "name": "Page setup",
+      "wpt_variants": 150
+    },
+    "page-transition-events": {
+      "baseline": "high",
+      "name": "Page transition events",
+      "wpt_variants": 0
+    },
+    "page-visibility": {
+      "baseline": "high",
+      "name": "Page visibility",
+      "wpt_variants": 12
+    },
+    "paint-order": {
+      "baseline": "high",
+      "name": "paint-order",
+      "wpt_variants": 9
+    },
+    "paint-timing": {
+      "baseline": "high",
+      "name": "Paint timing performance entries",
+      "wpt_variants": 61
+    },
+    "parse-html-unsafe": {
+      "baseline": "low",
+      "name": "Unsanitized HTML parsing",
+      "wpt_variants": 14
+    },
+    "pdf-viewer": {
+      "baseline": "high",
+      "name": "pdfViewerEnabled",
+      "wpt_variants": 1
+    },
+    "performance": {
+      "baseline": "high",
+      "name": "Performance",
+      "wpt_variants": 148
+    },
+    "permissions": {
+      "baseline": "high",
+      "name": "Permissions",
+      "wpt_variants": 19
+    },
+    "physical-properties": {
+      "baseline": "high",
+      "name": "Physical properties",
+      "wpt_variants": 200
+    },
+    "picture": {
+      "baseline": "high",
+      "name": "<picture>",
+      "wpt_variants": 1
+    },
+    "placeholder": {
+      "baseline": "high",
+      "name": "::placeholder",
+      "wpt_variants": 6
+    },
+    "placeholder-shown": {
+      "baseline": "high",
+      "name": ":placeholder-shown",
+      "wpt_variants": 7
+    },
+    "png": {
+      "baseline": "high",
+      "name": "PNG",
+      "wpt_variants": 73
+    },
+    "pointer-events": {
+      "baseline": "high",
+      "name": "pointer-events",
+      "wpt_variants": 13
+    },
+    "pointer-events-api": {
+      "baseline": "high",
+      "name": "Pointer Events",
+      "wpt_variants": 233
+    },
+    "popover": {
+      "baseline": "low",
+      "name": "Popover",
+      "wpt_variants": 125
+    },
+    "popover-hint": {
+      "baseline": "low",
+      "name": "popover=\"hint\"",
+      "wpt_variants": 4
+    },
+    "position": {
+      "baseline": "high",
+      "name": "Position",
+      "wpt_variants": 4
+    },
+    "postmessage": {
+      "baseline": "high",
+      "name": "postMessage",
+      "wpt_variants": 122
+    },
+    "pre": {
+      "baseline": "high",
+      "name": "<pre>",
+      "wpt_variants": 3
+    },
+    "prefers-color-scheme": {
+      "baseline": "high",
+      "name": "prefers-color-scheme media query",
+      "wpt_variants": 6
+    },
+    "prefers-contrast": {
+      "baseline": "high",
+      "name": "prefers-contrast media query",
+      "wpt_variants": 1
+    },
+    "prefers-reduced-motion": {
+      "baseline": "high",
+      "name": "prefers-reduced-motion media query",
+      "wpt_variants": 2
+    },
+    "preloading-responsive-images": {
+      "baseline": "high",
+      "name": "Preloading responsive images",
+      "wpt_variants": 2
+    },
+    "preserves-pitch": {
+      "baseline": "high",
+      "name": "preservesPitch",
+      "wpt_variants": 1
+    },
+    "print": {
+      "baseline": "high",
+      "name": "window.print()",
+      "wpt_variants": 4
+    },
+    "print-color-adjust": {
+      "baseline": "low",
+      "name": "print-color-adjust",
+      "wpt_variants": 1
+    },
+    "print-events": {
+      "baseline": "high",
+      "name": "Print events",
+      "wpt_variants": 1
+    },
+    "progress": {
+      "baseline": "high",
+      "name": "<progress>",
+      "wpt_variants": 6
+    },
+    "progress-function": {
+      "baseline": "low",
+      "name": "progress()",
+      "wpt_variants": 3
+    },
+    "promise": {
+      "baseline": "high",
+      "name": "Promise (initial support)",
+      "wpt_variants": 0
+    },
+    "promise-allsettled": {
+      "baseline": "high",
+      "name": "Promise.allSettled()",
+      "wpt_variants": 0
+    },
+    "promise-any": {
+      "baseline": "high",
+      "name": "Promise.any()",
+      "wpt_variants": 0
+    },
+    "promise-finally": {
+      "baseline": "high",
+      "name": "Promise finally()",
+      "wpt_variants": 0
+    },
+    "promise-try": {
+      "baseline": "low",
+      "name": "Promise.try()",
+      "wpt_variants": 0
+    },
+    "promise-withresolvers": {
+      "baseline": "high",
+      "name": "Promise.withResolvers()",
+      "wpt_variants": 0
+    },
+    "proxy-reflect": {
+      "baseline": "high",
+      "name": "Proxy and Reflect",
+      "wpt_variants": 0
+    },
+    "push": {
+      "baseline": "high",
+      "name": "Push messages",
+      "wpt_variants": 18
+    },
+    "q": {
+      "baseline": "high",
+      "name": "<q>",
+      "wpt_variants": 0
+    },
+    "q-unit": {
+      "baseline": "high",
+      "name": "Q unit",
+      "wpt_variants": 2
+    },
+    "queuemicrotask": {
+      "baseline": "high",
+      "name": "queueMicrotask()",
+      "wpt_variants": 10
+    },
+    "quotes": {
+      "baseline": "high",
+      "name": "Quotes",
+      "wpt_variants": 46
+    },
+    "random-function": {
+      "baseline": "low",
+      "name": "random()",
+      "wpt_variants": 26
+    },
+    "rcap": {
+      "baseline": "low",
+      "name": "rcap unit",
+      "wpt_variants": 1
+    },
+    "rch": {
+      "baseline": "low",
+      "name": "rch unit",
+      "wpt_variants": 1
+    },
+    "read-write-pseudos": {
+      "baseline": "high",
+      "name": ":read-only and :read-write",
+      "wpt_variants": 4
+    },
+    "readable-byte-streams": {
+      "baseline": "low",
+      "name": "Readable byte streams",
+      "wpt_variants": 48
+    },
+    "rect-xywh": {
+      "baseline": "high",
+      "name": "rect() and xywh()",
+      "wpt_variants": 6
+    },
+    "referrer-policy": {
+      "baseline": "high",
+      "name": "Referrer policy",
+      "wpt_variants": 1484
+    },
+    "regexp": {
+      "baseline": "high",
+      "name": "Regular expressions",
+      "wpt_variants": 0
+    },
+    "regexp-escape": {
+      "baseline": "low",
+      "name": "RegExp.escape()",
+      "wpt_variants": 0
+    },
+    "registered-custom-properties": {
+      "baseline": "low",
+      "name": "Registered custom properties",
+      "wpt_variants": 123
+    },
+    "relative-color": {
+      "baseline": "low",
+      "name": "Relative colors",
+      "wpt_variants": 24
+    },
+    "relative-positioning": {
+      "baseline": "high",
+      "name": "Relative positioning",
+      "wpt_variants": 86
+    },
+    "rem": {
+      "baseline": "high",
+      "name": "rem",
+      "wpt_variants": 2
+    },
+    "reporting": {
+      "baseline": "low",
+      "name": "Reporting API",
+      "wpt_variants": 34
+    },
+    "reporting-csp-violations": {
+      "baseline": "low",
+      "name": "CSP violation reports",
+      "wpt_variants": 0
+    },
+    "request-animation-frame": {
+      "baseline": "high",
+      "name": "requestAnimationFrame()",
+      "wpt_variants": 13
+    },
+    "request-animation-frame-workers": {
+      "baseline": "high",
+      "name": "requestAnimationFrame() in workers",
+      "wpt_variants": 1
+    },
+    "request-video-frame-callback": {
+      "baseline": "low",
+      "name": "requestVideoFrameCallback()",
+      "wpt_variants": 8
+    },
+    "requestclose": {
+      "baseline": "low",
+      "name": "dialog.requestClose()",
+      "wpt_variants": 11
+    },
+    "resizable-buffers": {
+      "baseline": "low",
+      "name": "Resizable buffers",
+      "wpt_variants": 0
+    },
+    "resize-observer": {
+      "baseline": "high",
+      "name": "Resize observer",
+      "wpt_variants": 41
+    },
+    "resolution": {
+      "baseline": "high",
+      "name": "resolution media query",
+      "wpt_variants": 0
+    },
+    "resolution-compat": {
+      "baseline": "high",
+      "name": "resolution media query (compatibility prefixes)",
+      "wpt_variants": 0
+    },
+    "resource-size": {
+      "baseline": "high",
+      "name": "Resource size",
+      "wpt_variants": 2
+    },
+    "resource-timing": {
+      "baseline": "high",
+      "name": "Resource timing performance entries",
+      "wpt_variants": 139
+    },
+    "revert-rule": {
+      "baseline": "low",
+      "name": "revert-rule",
+      "wpt_variants": 0
+    },
+    "revert-value": {
+      "baseline": "high",
+      "name": "revert",
+      "wpt_variants": 11
+    },
+    "rex": {
+      "baseline": "low",
+      "name": "rex unit",
+      "wpt_variants": 1
+    },
+    "rgb": {
+      "baseline": "high",
+      "name": "RGB",
+      "wpt_variants": 24
+    },
+    "ric": {
+      "baseline": "low",
+      "name": "ric unit",
+      "wpt_variants": 1
+    },
+    "rlh": {
+      "baseline": "high",
+      "name": "rlh unit",
+      "wpt_variants": 3
+    },
+    "root": {
+      "baseline": "high",
+      "name": ":root",
+      "wpt_variants": 5
+    },
+    "round-mod-rem": {
+      "baseline": "high",
+      "name": "round(), mod(), and rem()",
+      "wpt_variants": 5
+    },
+    "ruby": {
+      "baseline": "high",
+      "name": "<ruby>",
+      "wpt_variants": 2
+    },
+    "ruby-align": {
+      "baseline": "low",
+      "name": "ruby-align",
+      "wpt_variants": 7
+    },
+    "ruby-position": {
+      "baseline": "low",
+      "name": "ruby-position",
+      "wpt_variants": 4
+    },
+    "s": {
+      "baseline": "high",
+      "name": "<s>",
+      "wpt_variants": 0
+    },
+    "safe-area-inset": {
+      "baseline": "high",
+      "name": "Safe area inset environment variables",
+      "wpt_variants": 1
+    },
+    "samp": {
+      "baseline": "high",
+      "name": "<samp>",
+      "wpt_variants": 0
+    },
+    "scope": {
+      "baseline": "low",
+      "name": "@scope",
+      "wpt_variants": 61
+    },
+    "scope-pseudo": {
+      "baseline": "high",
+      "name": ":scope (pseudo-class)",
+      "wpt_variants": 3
+    },
+    "scoped-custom-element-registries": {
+      "baseline": "low",
+      "name": "Scoped custom element registries",
+      "wpt_variants": 56
+    },
+    "screen": {
+      "baseline": "high",
+      "name": "Screen",
+      "wpt_variants": 6
+    },
+    "screen-orientation": {
+      "baseline": "high",
+      "name": "Screen orientation",
+      "wpt_variants": 11
+    },
+    "screen-wake-lock": {
+      "baseline": "low",
+      "name": "Screen wake lock",
+      "wpt_variants": 19
+    },
+    "script": {
+      "baseline": "high",
+      "name": "<script> and <noscript>",
+      "wpt_variants": 299
+    },
+    "scripting": {
+      "baseline": "high",
+      "name": "scripting media query",
+      "wpt_variants": 3
+    },
+    "scroll-behavior": {
+      "baseline": "high",
+      "name": "scroll-behavior",
+      "wpt_variants": 14
+    },
+    "scroll-driven-animations": {
+      "baseline": "low",
+      "name": "Scroll-driven animations",
+      "wpt_variants": 310
+    },
+    "scroll-elements": {
+      "baseline": "high",
+      "name": "Scroll methods on elements",
+      "wpt_variants": 29
+    },
+    "scroll-into-view": {
+      "baseline": "high",
+      "name": "scrollIntoView()",
+      "wpt_variants": 34
+    },
+    "scroll-snap": {
+      "baseline": "high",
+      "name": "Scroll snap",
+      "wpt_variants": 189
+    },
+    "scroll-to-text-fragment": {
+      "baseline": "low",
+      "name": "Scroll to text fragment",
+      "wpt_variants": 44
+    },
+    "scrollbar-color": {
+      "baseline": "low",
+      "name": "scrollbar-color",
+      "wpt_variants": 30
+    },
+    "scrollbar-gutter": {
+      "baseline": "low",
+      "name": "scrollbar-gutter",
+      "wpt_variants": 37
+    },
+    "scrollbar-width": {
+      "baseline": "low",
+      "name": "scrollbar-width",
+      "wpt_variants": 25
+    },
+    "scrollend": {
+      "baseline": "low",
+      "name": "scrollend",
+      "wpt_variants": 39
+    },
+    "search": {
+      "baseline": "high",
+      "name": "<search>",
+      "wpt_variants": 2
+    },
+    "search-input-type": {
+      "baseline": "high",
+      "name": "<input type=\"search\">",
+      "wpt_variants": 1
+    },
+    "section": {
+      "baseline": "high",
+      "name": "<section>",
+      "wpt_variants": 0
+    },
+    "select": {
+      "baseline": "high",
+      "name": "<select>",
+      "wpt_variants": 127
+    },
+    "selection-api": {
+      "baseline": "high",
+      "name": "Selection",
+      "wpt_variants": 221
+    },
+    "selectors": {
+      "baseline": "high",
+      "name": "Selectors (core)",
+      "wpt_variants": 286
+    },
+    "server-sent-events": {
+      "baseline": "high",
+      "name": "Server-sent events",
+      "wpt_variants": 111
+    },
+    "server-timing": {
+      "baseline": "high",
+      "name": "Server timing",
+      "wpt_variants": 10
+    },
+    "service-workers": {
+      "baseline": "high",
+      "name": "Service workers",
+      "wpt_variants": 344
+    },
+    "set": {
+      "baseline": "high",
+      "name": "Set (initial support)",
+      "wpt_variants": 0
+    },
+    "set-methods": {
+      "baseline": "high",
+      "name": "Set methods",
+      "wpt_variants": 0
+    },
+    "setinterval": {
+      "baseline": "high",
+      "name": "setInterval",
+      "wpt_variants": 14
+    },
+    "settimeout": {
+      "baseline": "high",
+      "name": "setTimeout()",
+      "wpt_variants": 11
+    },
+    "shadow-dom": {
+      "baseline": "high",
+      "name": "Shadow DOM",
+      "wpt_variants": 194
+    },
+    "shadow-parts": {
+      "baseline": "high",
+      "name": "Shadow parts",
+      "wpt_variants": 57
+    },
+    "shape-function": {
+      "baseline": "low",
+      "name": "shape()",
+      "wpt_variants": 3
+    },
+    "shape-outside": {
+      "baseline": "high",
+      "name": "shape-outside",
+      "wpt_variants": 367
+    },
+    "shapes": {
+      "baseline": "high",
+      "name": "shapes",
+      "wpt_variants": 15
+    },
+    "shared-memory": {
+      "baseline": "high",
+      "name": "SharedArrayBuffer and Atomics",
+      "wpt_variants": 0
+    },
+    "shared-workers": {
+      "baseline": "low",
+      "name": "Shared worker",
+      "wpt_variants": 70
+    },
+    "sibling-count": {
+      "baseline": "low",
+      "name": "sibling-count() and sibling-index()",
+      "wpt_variants": 25
+    },
+    "slot": {
+      "baseline": "high",
+      "name": "<slot>",
+      "wpt_variants": 41
+    },
+    "slot-assign": {
+      "baseline": "high",
+      "name": "Imperative slot assignment",
+      "wpt_variants": 12
+    },
+    "small": {
+      "baseline": "high",
+      "name": "<small>",
+      "wpt_variants": 0
+    },
+    "smil-svg-animations": {
+      "baseline": "high",
+      "name": "SMIL SVG animations",
+      "wpt_variants": 342
+    },
+    "source": {
+      "baseline": "high",
+      "name": "<source>",
+      "wpt_variants": 23
+    },
+    "sourcemap-header": {
+      "baseline": "high",
+      "name": "Sourcemap header",
+      "wpt_variants": 0
+    },
+    "span": {
+      "baseline": "high",
+      "name": "<span>",
+      "wpt_variants": 0
+    },
+    "speech-synthesis": {
+      "baseline": "high",
+      "name": "Speech synthesis",
+      "wpt_variants": 9
+    },
+    "spellcheck": {
+      "baseline": "high",
+      "name": "spellcheck",
+      "wpt_variants": 18
+    },
+    "spread": {
+      "baseline": "high",
+      "name": "Spread syntax",
+      "wpt_variants": 0
+    },
+    "srcset": {
+      "baseline": "high",
+      "name": "srcset and sizes",
+      "wpt_variants": 23
+    },
+    "stable-array-sort": {
+      "baseline": "high",
+      "name": "Stable array sort",
+      "wpt_variants": 0
+    },
+    "starting-style": {
+      "baseline": "low",
+      "name": "@starting-style",
+      "wpt_variants": 10
+    },
+    "state": {
+      "baseline": "high",
+      "name": ":state()",
+      "wpt_variants": 9
+    },
+    "static-positioning": {
+      "baseline": "high",
+      "name": "Static positioning",
+      "wpt_variants": 3
+    },
+    "steps-easing": {
+      "baseline": "high",
+      "name": "steps() easing",
+      "wpt_variants": 18
+    },
+    "sticky-positioning": {
+      "baseline": "high",
+      "name": "Sticky positioning",
+      "wpt_variants": 120
+    },
+    "storage-access": {
+      "baseline": "high",
+      "name": "Storage access",
+      "wpt_variants": 27
+    },
+    "storage-manager": {
+      "baseline": "high",
+      "name": "Storage manager",
+      "wpt_variants": 32
+    },
+    "streams": {
+      "baseline": "high",
+      "name": "Streams",
+      "wpt_variants": 228
+    },
+    "string-at": {
+      "baseline": "high",
+      "name": "String at()",
+      "wpt_variants": 0
+    },
+    "string-codepoint": {
+      "baseline": "high",
+      "name": "String codePointAt() and fromCodePoint()",
+      "wpt_variants": 0
+    },
+    "string-includes": {
+      "baseline": "high",
+      "name": "String includes()",
+      "wpt_variants": 0
+    },
+    "string-matchall": {
+      "baseline": "high",
+      "name": "String matchAll()",
+      "wpt_variants": 0
+    },
+    "string-normalize": {
+      "baseline": "high",
+      "name": "String normalize()",
+      "wpt_variants": 0
+    },
+    "string-pad": {
+      "baseline": "high",
+      "name": "String padStart() and padEnd()",
+      "wpt_variants": 0
+    },
+    "string-raw": {
+      "baseline": "high",
+      "name": "String raw()",
+      "wpt_variants": 0
+    },
+    "string-repeat": {
+      "baseline": "high",
+      "name": "String repeat()",
+      "wpt_variants": 0
+    },
+    "string-replaceall": {
+      "baseline": "high",
+      "name": "String replaceAll()",
+      "wpt_variants": 0
+    },
+    "string-startsends-with": {
+      "baseline": "high",
+      "name": "String startsWith() and endsWith()",
+      "wpt_variants": 0
+    },
+    "string-trim-startend": {
+      "baseline": "high",
+      "name": "String trimStart() and trimEnd()",
+      "wpt_variants": 0
+    },
+    "string-wellformed": {
+      "baseline": "high",
+      "name": "String isWellFormed() and toWellFormed()",
+      "wpt_variants": 0
+    },
+    "strings": {
+      "baseline": "high",
+      "name": "String (initial support)",
+      "wpt_variants": 0
+    },
+    "strong": {
+      "baseline": "high",
+      "name": "<strong>",
+      "wpt_variants": 1
+    },
+    "structured-clone": {
+      "baseline": "high",
+      "name": "structuredClone()",
+      "wpt_variants": 4
+    },
+    "style": {
+      "baseline": "high",
+      "name": "<style>",
+      "wpt_variants": 37
+    },
+    "style-attr": {
+      "baseline": "high",
+      "name": "style (attribute)",
+      "wpt_variants": 17
+    },
+    "sub-sup": {
+      "baseline": "high",
+      "name": "<sub> and <sup>",
+      "wpt_variants": 0
+    },
+    "subgrid": {
+      "baseline": "high",
+      "name": "Subgrid",
+      "wpt_variants": 147
+    },
+    "subresource-integrity": {
+      "baseline": "high",
+      "name": "Subresource integrity",
+      "wpt_variants": 0
+    },
+    "supports": {
+      "baseline": "high",
+      "name": "@supports",
+      "wpt_variants": 131
+    },
+    "supports-at-rule": {
+      "baseline": "low",
+      "name": "at-rule()",
+      "wpt_variants": 8
+    },
+    "supports-compat": {
+      "baseline": "high",
+      "name": "@supports (compatibility prefix)",
+      "wpt_variants": 2
+    },
+    "svg": {
+      "baseline": "high",
+      "name": "SVG",
+      "wpt_variants": 609
+    },
+    "svg-filters": {
+      "baseline": "high",
+      "name": "SVG filters",
+      "wpt_variants": 51
+    },
+    "symbol": {
+      "baseline": "high",
+      "name": "Symbol",
+      "wpt_variants": 0
+    },
+    "system-color": {
+      "baseline": "high",
+      "name": "System colors",
+      "wpt_variants": 30
+    },
+    "tab-size": {
+      "baseline": "high",
+      "name": "tab-size",
+      "wpt_variants": 22
+    },
+    "tabindex": {
+      "baseline": "high",
+      "name": "tabindex",
+      "wpt_variants": 8
+    },
+    "table": {
+      "baseline": "high",
+      "name": "Tables",
+      "wpt_variants": 32
+    },
+    "target": {
+      "baseline": "high",
+      "name": ":target",
+      "wpt_variants": 9
+    },
+    "target-text": {
+      "baseline": "low",
+      "name": "::target-text",
+      "wpt_variants": 19
+    },
+    "template": {
+      "baseline": "high",
+      "name": "<template>",
+      "wpt_variants": 51
+    },
+    "template-literals": {
+      "baseline": "high",
+      "name": "Template literals",
+      "wpt_variants": 0
+    },
+    "temporal": {
+      "baseline": "low",
+      "name": "Temporal",
+      "wpt_variants": 0
+    },
+    "text-align": {
+      "baseline": "high",
+      "name": "text-align",
+      "wpt_variants": 115
+    },
+    "text-align-last": {
+      "baseline": "high",
+      "name": "text-align-last",
+      "wpt_variants": 50
+    },
+    "text-box": {
+      "baseline": "low",
+      "name": "text-box",
+      "wpt_variants": 206
+    },
+    "text-combine-upright": {
+      "baseline": "high",
+      "name": "text-combine-upright",
+      "wpt_variants": 51
+    },
+    "text-decoration": {
+      "baseline": "high",
+      "name": "text-decoration",
+      "wpt_variants": 290
+    },
+    "text-decoration-skip-ink": {
+      "baseline": "high",
+      "name": "text-decoration-skip-ink",
+      "wpt_variants": 0
+    },
+    "text-decoration-skip-ink-all": {
+      "baseline": "low",
+      "name": "text-decoration-skip-ink: all",
+      "wpt_variants": 0
+    },
+    "text-decoration-spelling-grammar": {
+      "baseline": "low",
+      "name": "Spelling and grammar text decorations",
+      "wpt_variants": 0
+    },
+    "text-emphasis": {
+      "baseline": "high",
+      "name": "text-emphasis",
+      "wpt_variants": 144
+    },
+    "text-encoding": {
+      "baseline": "high",
+      "name": "Text encoding and decoding",
+      "wpt_variants": 1351
+    },
+    "text-indent": {
+      "baseline": "high",
+      "name": "text-indent",
+      "wpt_variants": 28
+    },
+    "text-indent-each-line": {
+      "baseline": "low",
+      "name": "text-indent: each-line",
+      "wpt_variants": 1
+    },
+    "text-indent-hanging": {
+      "baseline": "low",
+      "name": "text-indent: hanging",
+      "wpt_variants": 1
+    },
+    "text-modules": {
+      "baseline": "low",
+      "name": "Text import attributes",
+      "wpt_variants": 0
+    },
+    "text-orientation": {
+      "baseline": "high",
+      "name": "text-orientation",
+      "wpt_variants": 30
+    },
+    "text-overflow": {
+      "baseline": "high",
+      "name": "Text overflow",
+      "wpt_variants": 106
+    },
+    "text-shadow": {
+      "baseline": "high",
+      "name": "text-shadow",
+      "wpt_variants": 43
+    },
+    "text-stroke-fill": {
+      "baseline": "high",
+      "name": "Text stroke and fill  (compatibility prefixes)",
+      "wpt_variants": 12
+    },
+    "text-tracks": {
+      "baseline": "high",
+      "name": "Text tracks",
+      "wpt_variants": 108
+    },
+    "text-transform": {
+      "baseline": "high",
+      "name": "text-transform",
+      "wpt_variants": 173
+    },
+    "text-underline-offset": {
+      "baseline": "high",
+      "name": "text-underline-offset",
+      "wpt_variants": 20
+    },
+    "text-underline-position": {
+      "baseline": "high",
+      "name": "text-underline-position",
+      "wpt_variants": 28
+    },
+    "text-wrap": {
+      "baseline": "low",
+      "name": "text-wrap",
+      "wpt_variants": 10
+    },
+    "text-wrap-balance": {
+      "baseline": "high",
+      "name": "text-wrap: balance",
+      "wpt_variants": 38
+    },
+    "textarea": {
+      "baseline": "high",
+      "name": "<textarea>",
+      "wpt_variants": 36
+    },
+    "textpath": {
+      "baseline": "high",
+      "name": "<textPath>",
+      "wpt_variants": 0
+    },
+    "time": {
+      "baseline": "high",
+      "name": "<time>",
+      "wpt_variants": 1
+    },
+    "title": {
+      "baseline": "high",
+      "name": "<title>",
+      "wpt_variants": 15
+    },
+    "title-attr": {
+      "baseline": "high",
+      "name": "title (attribute)",
+      "wpt_variants": 1
+    },
+    "toggleevent-source": {
+      "baseline": "low",
+      "name": "ToggleEvent source",
+      "wpt_variants": 5
+    },
+    "top-level-await": {
+      "baseline": "low",
+      "name": "Top-level await",
+      "wpt_variants": 2
+    },
+    "touch-action": {
+      "baseline": "high",
+      "name": "touch-action",
+      "wpt_variants": 39
+    },
+    "transferable-arraybuffer": {
+      "baseline": "high",
+      "name": "Transferable ArrayBuffer",
+      "wpt_variants": 0
+    },
+    "transform-box": {
+      "baseline": "high",
+      "name": "transform-box",
+      "wpt_variants": 35
+    },
+    "transforms2d": {
+      "baseline": "high",
+      "name": "2D transforms",
+      "wpt_variants": 676
+    },
+    "transforms3d": {
+      "baseline": "high",
+      "name": "3D transforms",
+      "wpt_variants": 208
+    },
+    "transition-behavior": {
+      "baseline": "low",
+      "name": "transition-behavior",
+      "wpt_variants": 3
+    },
+    "transitions": {
+      "baseline": "high",
+      "name": "Transitions (CSS)",
+      "wpt_variants": 182
+    },
+    "translate": {
+      "baseline": "high",
+      "name": "translate",
+      "wpt_variants": 8
+    },
+    "trig-functions": {
+      "baseline": "high",
+      "name": "Trigonometric functions (CSS)",
+      "wpt_variants": 6
+    },
+    "trusted-types": {
+      "baseline": "low",
+      "name": "Trusted types",
+      "wpt_variants": 254
+    },
+    "two-value-display": {
+      "baseline": "high",
+      "name": "Two-value display property",
+      "wpt_variants": 5
+    },
+    "typed-array-iteration-methods": {
+      "baseline": "high",
+      "name": "Typed array iteration methods",
+      "wpt_variants": 0
+    },
+    "typed-array-iterators": {
+      "baseline": "high",
+      "name": "Typed array iterators",
+      "wpt_variants": 0
+    },
+    "typed-arrays": {
+      "baseline": "high",
+      "name": "Typed arrays (initial support)",
+      "wpt_variants": 0
+    },
+    "u": {
+      "baseline": "high",
+      "name": "<u>",
+      "wpt_variants": 0
+    },
+    "uint8array-base64-hex": {
+      "baseline": "low",
+      "name": "Uint8Array base64 and hex conversion",
+      "wpt_variants": 0
+    },
+    "unicode-point-escapes": {
+      "baseline": "high",
+      "name": "Unicode point escapes",
+      "wpt_variants": 0
+    },
+    "unset-value": {
+      "baseline": "high",
+      "name": "unset",
+      "wpt_variants": 12
+    },
+    "update": {
+      "baseline": "high",
+      "name": "Update frequency media query",
+      "wpt_variants": 1
+    },
+    "upgrade-insecure-requests": {
+      "baseline": "high",
+      "name": "Upgrade insecure requests",
+      "wpt_variants": 196
+    },
+    "url": {
+      "baseline": "high",
+      "name": "URL",
+      "wpt_variants": 77
+    },
+    "url-canparse": {
+      "baseline": "high",
+      "name": "URL.canParse()",
+      "wpt_variants": 2
+    },
+    "urlpattern": {
+      "baseline": "low",
+      "name": "URLPattern",
+      "wpt_variants": 32
+    },
+    "user-action-pseudos": {
+      "baseline": "high",
+      "name": "User action pseudo-classes",
+      "wpt_variants": 15
+    },
+    "user-activation": {
+      "baseline": "high",
+      "name": "User activation",
+      "wpt_variants": 72
+    },
+    "user-agent-sniffing": {
+      "baseline": "high",
+      "name": "User agent sniffing",
+      "wpt_variants": 4
+    },
+    "user-pseudos": {
+      "baseline": "high",
+      "name": ":user-valid and :user-invalid",
+      "wpt_variants": 3
+    },
+    "user-select": {
+      "baseline": "low",
+      "name": "user-select",
+      "wpt_variants": 10
+    },
+    "var": {
+      "baseline": "high",
+      "name": "<var>",
+      "wpt_variants": 0
+    },
+    "vertical-align": {
+      "baseline": "high",
+      "name": "vertical-align",
+      "wpt_variants": 102
+    },
+    "vertical-form-controls": {
+      "baseline": "low",
+      "name": "Vertical form controls",
+      "wpt_variants": 37
+    },
+    "video": {
+      "baseline": "high",
+      "name": "<video>",
+      "wpt_variants": 52
+    },
+    "view-transition-class": {
+      "baseline": "low",
+      "name": "view-transition-class",
+      "wpt_variants": 19
+    },
+    "view-transitions": {
+      "baseline": "low",
+      "name": "View transitions",
+      "wpt_variants": 391
+    },
+    "viewport-unit-variants": {
+      "baseline": "high",
+      "name": "Small, large, and dynamic viewport units",
+      "wpt_variants": 7
+    },
+    "viewport-units": {
+      "baseline": "high",
+      "name": "Viewport units",
+      "wpt_variants": 44
+    },
+    "visibility": {
+      "baseline": "high",
+      "name": "visibility",
+      "wpt_variants": 28
+    },
+    "visual-viewport": {
+      "baseline": "high",
+      "name": "Visual viewport API",
+      "wpt_variants": 31
+    },
+    "wasm": {
+      "baseline": "high",
+      "name": "WebAssembly",
+      "wpt_variants": 180
+    },
+    "wasm-bigint": {
+      "baseline": "high",
+      "name": "BigInt to i64 conversion (WebAssembly)",
+      "wpt_variants": 0
+    },
+    "wasm-branch-hinting": {
+      "baseline": "low",
+      "name": "Branch hinting (WebAssembly)",
+      "wpt_variants": 0
+    },
+    "wasm-bulk-memory": {
+      "baseline": "high",
+      "name": "Bulk memory operations (WebAssembly)",
+      "wpt_variants": 8
+    },
+    "wasm-exception-handling": {
+      "baseline": "high",
+      "name": "Exception handling (WebAssembly)",
+      "wpt_variants": 35
+    },
+    "wasm-exnref-exceptions": {
+      "baseline": "low",
+      "name": "Exception references with exnref (WebAssembly)",
+      "wpt_variants": 1
+    },
+    "wasm-extended-constant-expressions": {
+      "baseline": "high",
+      "name": "Extended constant expressions (WebAssembly)",
+      "wpt_variants": 0
+    },
+    "wasm-garbage-collection": {
+      "baseline": "low",
+      "name": "Garbage collection (WebAssembly)",
+      "wpt_variants": 17
+    },
+    "wasm-jspi": {
+      "baseline": "low",
+      "name": "JavaScript promise integration (WebAssembly)",
+      "wpt_variants": 0
+    },
+    "wasm-memory64": {
+      "baseline": "low",
+      "name": "Memory64 (WebAssembly)",
+      "wpt_variants": 26
+    },
+    "wasm-multi-memory": {
+      "baseline": "low",
+      "name": "Multi-memory (WebAssembly)",
+      "wpt_variants": 41
+    },
+    "wasm-multi-value": {
+      "baseline": "high",
+      "name": "Multi-value (WebAssembly)",
+      "wpt_variants": 3
+    },
+    "wasm-mutable-globals": {
+      "baseline": "high",
+      "name": "Import and export of mutable globals (WebAssembly)",
+      "wpt_variants": 6
+    },
+    "wasm-non-trapping-float-to-int": {
+      "baseline": "high",
+      "name": "Non-trapping float-to-int conversion (WebAssembly)",
+      "wpt_variants": 0
+    },
+    "wasm-reference-types": {
+      "baseline": "high",
+      "name": "Reference types (WebAssembly)",
+      "wpt_variants": 5
+    },
+    "wasm-sign-extension-operators": {
+      "baseline": "high",
+      "name": "Sign extension operators (WebAssembly)",
+      "wpt_variants": 0
+    },
+    "wasm-simd": {
+      "baseline": "high",
+      "name": "Fixed-width SIMD (WebAssembly)",
+      "wpt_variants": 59
+    },
+    "wasm-simd-relaxed": {
+      "baseline": "low",
+      "name": "Relaxed-width SIMD (WebAssembly)",
+      "wpt_variants": 7
+    },
+    "wasm-tail-call-optimization": {
+      "baseline": "low",
+      "name": "Tail call optimization (WebAssembly)",
+      "wpt_variants": 2
+    },
+    "wasm-threads": {
+      "baseline": "high",
+      "name": "Threads and atomics (WebAssembly)",
+      "wpt_variants": 9
+    },
+    "wasm-typed-fun-refs": {
+      "baseline": "low",
+      "name": "Typed function references (WebAssembly)",
+      "wpt_variants": 5
+    },
+    "wbr": {
+      "baseline": "high",
+      "name": "<wbr>",
+      "wpt_variants": 1
+    },
+    "weak-references": {
+      "baseline": "high",
+      "name": "Weak references",
+      "wpt_variants": 0
+    },
+    "weakmap": {
+      "baseline": "high",
+      "name": "WeakMap",
+      "wpt_variants": 0
+    },
+    "weakset": {
+      "baseline": "high",
+      "name": "WeakSet",
+      "wpt_variants": 0
+    },
+    "web-animations": {
+      "baseline": "high",
+      "name": "Web animations",
+      "wpt_variants": 214
+    },
+    "web-audio": {
+      "baseline": "high",
+      "name": "Web Audio",
+      "wpt_variants": 264
+    },
+    "web-cryptography": {
+      "baseline": "high",
+      "name": "Web Cryptography",
+      "wpt_variants": 340
+    },
+    "web-locks": {
+      "baseline": "high",
+      "name": "Locks",
+      "wpt_variants": 91
+    },
+    "webauthn": {
+      "baseline": "high",
+      "name": "Web authentication",
+      "wpt_variants": 53
+    },
+    "webauthn-public-key-easy": {
+      "baseline": "high",
+      "name": "Web authentication easy public key access",
+      "wpt_variants": 1
+    },
+    "webgl": {
+      "baseline": "high",
+      "name": "WebGL",
+      "wpt_variants": 33
+    },
+    "webgl-color-buffer-float": {
+      "baseline": "high",
+      "name": "WEBGL_color_buffer_float WebGL extension",
+      "wpt_variants": 0
+    },
+    "webgl-color-management": {
+      "baseline": "low",
+      "name": "Color management for WebGL",
+      "wpt_variants": 0
+    },
+    "webgl-compressed-texture-astc": {
+      "baseline": "high",
+      "name": "WEBGL_compressed_texture_astc WebGL extension",
+      "wpt_variants": 0
+    },
+    "webgl-compressed-texture-etc": {
+      "baseline": "high",
+      "name": "WEBGL_compressed_texture_etc WebGL extension",
+      "wpt_variants": 0
+    },
+    "webgl-compressed-texture-etc1": {
+      "baseline": "high",
+      "name": "WEBGL_compressed_texture_etc1 WebGL extension",
+      "wpt_variants": 0
+    },
+    "webgl-debug-renderer-info": {
+      "baseline": "high",
+      "name": "WEBGL_debug_renderer_info WebGL extension",
+      "wpt_variants": 0
+    },
+    "webgl-debug-shaders": {
+      "baseline": "high",
+      "name": "WEBGL_debug_shaders WebGL extension",
+      "wpt_variants": 0
+    },
+    "webgl-depth-texture": {
+      "baseline": "high",
+      "name": "WEBGL_depth_texture WebGL extension",
+      "wpt_variants": 0
+    },
+    "webgl-lose-context": {
+      "baseline": "high",
+      "name": "WEBGL_lose_context WebGL extension",
+      "wpt_variants": 0
+    },
+    "webgl-oes-draw-buffers-indexed": {
+      "baseline": "high",
+      "name": "OES_draw_buffers_indexed WebGL extension",
+      "wpt_variants": 0
+    },
+    "webgl2": {
+      "baseline": "high",
+      "name": "WebGL2",
+      "wpt_variants": 0
+    },
+    "webgl2-color-management": {
+      "baseline": "low",
+      "name": "Color management for WebGL2",
+      "wpt_variants": 0
+    },
+    "webp": {
+      "baseline": "high",
+      "name": "WebP",
+      "wpt_variants": 0
+    },
+    "webrtc": {
+      "baseline": "high",
+      "name": "WebRTC",
+      "wpt_variants": 267
+    },
+    "webrtc-encoded-transform": {
+      "baseline": "low",
+      "name": "WebRTC encoded transform",
+      "wpt_variants": 43
+    },
+    "webrtc-sctp": {
+      "baseline": "high",
+      "name": "WebRTC SCTP information",
+      "wpt_variants": 5
+    },
+    "webrtc-stats": {
+      "baseline": "high",
+      "name": "WebRTC statistics",
+      "wpt_variants": 11
+    },
+    "websockets": {
+      "baseline": "high",
+      "name": "WebSockets",
+      "wpt_variants": 1036
+    },
+    "webtransport": {
+      "baseline": "low",
+      "name": "WebTransport",
+      "wpt_variants": 155
+    },
+    "webvtt": {
+      "baseline": "high",
+      "name": "WebVTT",
+      "wpt_variants": 177
+    },
+    "webvtt-cue-settings": {
+      "baseline": "high",
+      "name": "WebVTT cue settings",
+      "wpt_variants": 6
+    },
+    "where": {
+      "baseline": "high",
+      "name": ":where()",
+      "wpt_variants": 5
+    },
+    "white-space": {
+      "baseline": "high",
+      "name": "white-space",
+      "wpt_variants": 535
+    },
+    "white-space-collapse": {
+      "baseline": "high",
+      "name": "white-space-collapse",
+      "wpt_variants": 10
+    },
+    "width-height": {
+      "baseline": "high",
+      "name": "Width and height",
+      "wpt_variants": 836
+    },
+    "will-change": {
+      "baseline": "high",
+      "name": "will-change",
+      "wpt_variants": 53
+    },
+    "window": {
+      "baseline": "high",
+      "name": "Window",
+      "wpt_variants": 98
+    },
+    "word-break": {
+      "baseline": "high",
+      "name": "word-break",
+      "wpt_variants": 80
+    },
+    "word-spacing": {
+      "baseline": "high",
+      "name": "word-spacing",
+      "wpt_variants": 84
+    },
+    "writing-mode": {
+      "baseline": "high",
+      "name": "writing-mode",
+      "wpt_variants": 1348
+    },
+    "x-frame-options": {
+      "baseline": "high",
+      "name": "X-Frame-Options",
+      "wpt_variants": 0
+    },
+    "xhr": {
+      "baseline": "high",
+      "name": "XMLHttpRequest",
+      "wpt_variants": 450
+    },
+    "xml-serializer": {
+      "baseline": "high",
+      "name": "XMLSerializer",
+      "wpt_variants": 2
+    },
+    "xpath": {
+      "baseline": "high",
+      "name": "XPath",
+      "wpt_variants": 37
+    },
+    "z-index": {
+      "baseline": "high",
+      "name": "z-index",
+      "wpt_variants": 60
+    },
+    "zoom": {
+      "baseline": "high",
+      "name": "zoom",
+      "wpt_variants": 155
+    },
+    "zstd": {
+      "baseline": "low",
+      "name": "Zstandard compression",
+      "wpt_variants": 17
+    }
+  },
+  "schema": 1,
+  "source_sha256": "a9a628dadd5a907cbe2265e5563b0ce56b8825254a642c76d93c6d0da634b620",
+  "upstream": "web-features",
+  "version": "3.51.0",
+  "wpt_commit": "47a6529f76eef245152d83f09df6fa71c71d873c",
+  "wpt_manifest_sha256": "774bd1b24afd0438128079f338351822fd65d132a40dec2d023cd6434a6593c1"
+}

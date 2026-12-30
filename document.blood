@@ -1,0 +1,238 @@
+namespace bloodscape
+
+pub const MAX_BODY: u64 = 1048576
+pub const MAX_BLOCKS: u64 = 256
+priv const MAX_BLOCK_BYTES: u64 = 4096
+
+@derive(Eq, Show, Copy)
+pub enum Kind { Heading, Subheading, Text, ListItem, Link, Code, Rule, Image }
+
+@derive(Eq, Show)
+pub struct Block {
+    pub kind: Kind
+    pub text: str
+    pub target: str = ""
+}
+
+pub struct Document {
+    pub title: str = ""
+    pub blocks: Vec<Block> = []
+    pub truncated: bool = false
+    pub tree: Option<Dom> = .None
+}
+
+priv fn whitespace(b: u8) -> bool {
+    b == 32 || b == 9 || b == 10 || b == 13 || b == 12
+}
+
+priv fn tag_name_byte(b: u8) -> bool {
+    (b >= 65 && b <= 90) || (b >= 97 && b <= 122) ||
+        (b >= 48 && b <= 57) || b == 45 || b == 58 || b == 95
+}
+
+priv fn text_prefix(s: str, limit: u64) -> str {
+    if s.len() <= limit { return s.clone() }
+    s[0..s.floor_char_boundary(limit)].clone()
+}
+
+priv fn compact(s: str) -> str {
+    let out = std.bytes.Bytes.new()
+    let pending = false
+    for i in 0..s.len() {
+        let b = s.byte(i)
+        if whitespace(b) {
+            pending = true
+        } else {
+            if pending && !out.is_empty() { out.push_byte(32) }
+            pending = false
+            out.push_byte(b)
+        }
+    }
+    out.to_str() ?? ""
+}
+
+priv struct Tag {
+    name: str = ""
+    tail: str = ""
+    closing: bool = false
+}
+
+priv fn read_tag(raw: str) -> Tag {
+    let pos: u64 = 0
+    let closing = raw.starts_with("/")
+    if closing { pos += 1 }
+    let begin = pos
+    while pos < raw.len() && tag_name_byte(raw.byte(pos)) { pos += 1 }
+    if begin == pos { return Tag {} }
+    Tag {
+        name: std.text.ascii_lower_str(raw[begin..pos].clone()).clone(),
+        tail: raw[pos..raw.len()].clone(),
+        closing,
+    }
+}
+
+/// Find the first unquoted closing angle bracket, without treating quoted > as markup.
+priv fn tag_end(s: str, start: u64) -> u64 {
+    let quote: u8 = 0
+    let i = start
+    while i < s.len() {
+        let b = s.byte(i)
+        if quote != 0 {
+            if b == quote { quote = 0 }
+        } else if b == 34 || b == 39 {
+            quote = b
+        } else if b == 62 {
+            return i
+        }
+        i += 1
+    }
+    s.len()
+}
+
+priv fn heading(name: str) -> bool {
+    name == "h1" || name == "h2" || name == "h3" || name == "h4" || name == "h5" || name == "h6"
+}
+
+priv fn boundary(name: str) -> bool {
+    heading(name) || name == "p" || name == "div" || name == "section" ||
+        name == "article" || name == "main" || name == "header" || name == "footer" ||
+        name == "nav" || name == "aside" || name == "li" || name == "ul" ||
+        name == "ol" || name == "table" || name == "tr" || name == "td" ||
+        name == "blockquote" || name == "pre" || name == "br" || name == "hr"
+}
+
+priv fn raw_element(name: str) -> bool {
+    name == "script" || name == "style" || name == "template" || name == "noscript" ||
+        name == "iframe" || name == "svg" || name == "object"
+}
+
+priv struct Parser {
+    doc: Document = Document {}
+    text: str = ""
+    kind: Kind = .Text
+    target: str = ""
+    in_head: bool = false
+    in_title: bool = false
+}
+
+priv fn append_text(mut p: Parser, s: str) {
+    if p.in_head && !p.in_title { return }
+    let room = MAX_BLOCK_BYTES - p.text.len()
+    if s.len() > room { p.doc.truncated = true }
+    p.text.push(text_prefix(s, room))
+}
+
+priv fn emit(mut p: Parser) {
+    let text = p.text.clone()
+    p.text = ""
+    let visible = if p.kind == .Code { text.trim() } else { compact(text) }
+    if visible.is_empty() { return }
+    if p.in_title {
+        p.doc.title = text_prefix(visible, 180)
+        return
+    }
+    if p.in_head { return }
+    if p.doc.blocks.len() >= MAX_BLOCKS {
+        p.doc.truncated = true
+        return
+    }
+    p.doc.blocks.push(Block { kind: p.kind, text: move visible, target: p.target.clone() })
+}
+
+priv fn reset_block(mut p: Parser) {
+    p.kind = .Text
+    p.target = ""
+}
+
+priv fn handle_node(mut p: Parser, node: Node, closing: bool) {
+    let name = node.name
+    if name == "head" {
+        emit(mut p)
+        p.in_head = !closing
+        return
+    }
+    if name == "title" {
+        emit(mut p)
+        p.in_title = !closing
+        return
+    }
+    if name == "body" && !closing {
+        p.in_head = false
+        return
+    }
+    if p.in_head || p.in_title { return }
+    if name == "a" {
+        emit(mut p)
+        reset_block(mut p)
+        if !closing {
+            p.target = text_prefix((node.attribute("href") ?? "").trim(), 2048)
+            if !p.target.is_empty() { p.kind = .Link }
+        }
+    } else if name == "img" && !closing {
+        emit(mut p)
+        let alt = compact(node.attribute("alt") ?? "")
+        if !alt.is_empty() && p.doc.blocks.len() < MAX_BLOCKS {
+            p.doc.blocks.push(Block { kind: .Image, text: text_prefix(alt, 200) })
+        }
+    } else if boundary(name) {
+        emit(mut p)
+        reset_block(mut p)
+        if !closing {
+            if name == "h1" { p.kind = .Heading }
+            else if heading(name) { p.kind = .Subheading }
+            else if name == "li" { p.kind = .ListItem }
+            else if name == "pre" { p.kind = .Code }
+            else if name == "hr" && p.doc.blocks.len() < MAX_BLOCKS {
+                p.doc.blocks.push(Block { kind: .Rule, text: "" })
+            }
+        }
+    }
+}
+
+/// Projection for the bootstrap native renderer. Each mode consumes the same DOM.
+priv fn project_node(mut p: Parser, tree: Dom, id: u64) {
+    let node = tree.nodes[id]
+    match node.kind {
+        .Document => {
+            for child in node.children { project_node(mut p, tree, child) }
+        }
+        .Element => {
+            if raw_element(node.name) { return }
+            handle_node(mut p, node, false)
+            for child in node.children { project_node(mut p, tree, child) }
+            if !void_element(node.name) { handle_node(mut p, node, true) }
+        }
+        .Text => append_text(mut p, node.text)
+        _ => ()
+    }
+}
+
+pub fn parse_document(source: str) -> Document {
+    let tree = parse_dom(source)
+    let p = Parser {}
+    p.doc.truncated = tree.truncated
+    project_node(mut p, tree, 0)
+    emit(mut p)
+    if p.doc.title.is_empty() {
+        for b in p.doc.blocks {
+            if b.kind == .Heading {
+                p.doc.title = text_prefix(b.text, 180)
+                break
+            }
+        }
+    }
+    p.doc.tree = .Some(move tree)
+    p.doc
+}
+
+pub fn plain_document(body: str) -> Document {
+    let doc = Document { title: "Plain text" }
+    for line in body.lines() {
+        if doc.blocks.len() >= MAX_BLOCKS { doc.truncated = true; break }
+        if line.len() > MAX_BLOCK_BYTES { doc.truncated = true }
+        if !line.trim().is_empty() {
+            doc.blocks.push(Block { kind: .Text, text: text_prefix(line, MAX_BLOCK_BYTES) })
+        }
+    }
+    doc
+}

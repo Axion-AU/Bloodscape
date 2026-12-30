@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+: "${WGPU_PREFIX:?WGPU_PREFIX must point to unpacked wgpu-native v29}"
+test -r "$WGPU_PREFIX/include/webgpu/webgpu.h"
+test -r "$WGPU_PREFIX/lib/libwgpu_native.so"
+exec "${BLOOD_REAL_CLANG:-clang-19}" -DUI_LINUX_HAS_WGPU=1 -I"$WGPU_PREFIX/include" -L"$WGPU_PREFIX/lib" -Wl,-rpath,"$WGPU_PREFIX/lib" "$@"

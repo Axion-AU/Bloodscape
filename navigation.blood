@@ -1,0 +1,183 @@
+namespace bloodscape
+
+pub const HOME: str = "bloodscape:home"
+pub const FIXTURE: str = "bloodscape:fixture"
+pub const ABOUT: str = "bloodscape:about"
+
+pub fn internal_url(url: str) -> bool {
+    url == HOME || url == FIXTURE || url == ABOUT
+}
+
+/// Only navigator UI may turn user text into a search. Document links never use this.
+pub fn address_target(value: str) -> Option<str> {
+    let s = value.trim()
+    if s.is_empty() || s.len() > 2048 { return .None }
+    if internal_url(s) { return .Some(s) }
+    let lower = std.text.ascii_lower_str(s)
+    if lower.starts_with("https://") {
+        let u = http.parse_url(s) catch { http.BadUrl { .. } => return .None }
+        return .Some(http.url_text(u))
+    }
+    if lower.starts_with("http://") || s.contains(":") { return .None }
+    if s.contains(".") && !s.contains(" ") {
+        let u = http.parse_url("https://$s") catch { http.BadUrl { .. } => return .None }
+        return .Some(http.url_text(u))
+    }
+    let url = "https://html.duckduckgo.com/html/?q="
+    std.enc.push_percent(mut url, s, .Component)
+    .Some(url)
+}
+
+/// Relative references are resolved by Blood HTTP, and only HTTPS navigation is allowed.
+/// Fragments are not implemented; clicking a same-document anchor is a no-op.
+pub fn link_target(base: str, href: str) -> Option<str> {
+    let s = href.trim()
+    if s.is_empty() || s.len() > 2048 || s.starts_with("#") { return .None }
+    if internal_url(base) && internal_url(s) { return .Some(s) }
+    // No access from web documents to host UI namespaces, files or external handlers.
+    let lower = std.text.ascii_lower_str(s)
+    if lower.starts_with("https://") {
+        let u = http.parse_url(s) catch { http.BadUrl { .. } => return .None }
+        return .Some(http.url_text(u))
+    }
+    if s.contains(":") && !s.starts_with("/") { return .None }
+    if internal_url(base) { return .None }
+    let u = http.parse_url(base) catch { http.BadUrl { .. } => return .None }
+    let next = http.resolve_location(u, s) ?? return .None
+    let url = http.url_text(next)
+    if !url.starts_with("https://") { return .None }
+    .Some(url)
+}
+
+pub struct Page {
+    pub url: str
+    pub doc: Document
+    pub status: str
+}
+
+pub fn failed_page(url: str, reason: str) -> Page {
+    Page {
+        url: url.clone(),
+        status: "Navigation refused",
+        doc: Document {
+            title: "Unable to open page",
+            blocks: [
+                Block { kind: .Heading, text: "Unable to open page" },
+                Block { kind: .Text, text: reason.clone() },
+                Block { kind: .Text, text: "Check the address or try another page. No certificate or transport bypass is available." },
+            ],
+        },
+    }
+}
+
+priv const HOME_HTML: str = """
+<title>New journey</title>
+<h1>Where to next?</h1>
+<p>Type a web address or a search in the address field.</p>
+<h2>Explore</h2>
+<a href="bloodscape:fixture">Engine demonstration</a>
+<a href="https://example.com/">Example domain</a>
+<a href="https://www.iana.org/domains/reserved">IANA reserved domains</a>
+<a href="bloodscape:about">About Bloodscape</a>
+"""
+
+priv const FIXTURE_HTML: str = """
+<!doctype html><html><head><title>Engine demonstration</title><style>body{display:none}</style></head><body>
+<h1>Bloodscape engine</h1><p>This page is parsed locally from HTML. No WebView is involved.</p>
+<h2>Text &amp; structure</h2><p>Paragraphs, <strong>inline emphasis</strong>, headings and links are read by the semantic renderer.</p>
+<ul><li>First item</li><li>Second item</li></ul>
+<pre>pub fn main() {}</pre><hr>
+<script>doNotExecute()</script><img alt="Illustrative image description">
+<a href="bloodscape:home">Return to start</a>
+<a href="https://example.com/">Test HTTPS navigation</a></body></html>
+"""
+
+priv const ABOUT_HTML: str = """
+<title>About Bloodscape</title><h1>Bloodscape</h1>
+<p>Version 0.1.0 · Experimental native browser</p>
+<p>Blood-owned request policy, document reader, navigation state and native UI. No Chromium, WebKit, Electron or system browser is embedded.</p>
+<h2>Browse safely</h2><p>Public HTTPS only. Scripts, forms, subresources, downloads and permission requests are not implemented. No persistent history, cookies or account sync.</p>
+<p>The Blood compiler and TLS dependencies are pre-alpha and unaudited. Do not use for login, payment, banking or other sensitive browsing.</p>
+<a href="bloodscape:home">Back to start</a>
+"""
+
+pub fn local_page(url: str) -> Page {
+    let body = match url {
+        "bloodscape:home" => HOME_HTML
+        "bloodscape:fixture" => FIXTURE_HTML
+        "bloodscape:about" => ABOUT_HTML
+        _ => "",
+    }
+    if body.is_empty() { return failed_page(url, "Unknown internal address.") }
+    Page { url: url.clone(), doc: parse_document(body), status: "Local document" }
+}
+
+priv fn request_reason(kind: http.RequestError) -> str {
+    match kind {
+        .Dns { .. } => "DNS resolution failed."
+        .Connect { .. } => "The connection could not be established."
+        .PrivateAddress => "Private or loopback destinations are refused in this build."
+        .Tls { .. } => "TLS authentication or negotiation failed."
+        .Timeout { .. } => "Navigation timed out."
+        .Insecure | .Downgrade { .. } => "Insecure HTTP or HTTPS downgrade is refused."
+        .TooManyRedirects { .. } => "Redirect limit exceeded."
+        _ => "The request or transport could not be accepted."
+    }
+}
+
+/// Injectable HTTP adapter: tests use the real Blood Client service with a stub.
+pub fn fetch_page(url: str) -> Page needs { http.Client } {
+    if internal_url(url) { return local_page(url) }
+    if !url.starts_with("https://") {
+        return failed_page(url, "Only public HTTPS addresses are supported.")
+    }
+    let req = http.ClientRequest.get(url)
+        .with_timeout(http.ClientTimeout { connect_ms: 2500, headers_ms: 3000, idle_ms: 2000, total_ms: 5000 })
+        .with_max_response_bytes(MAX_BODY)
+    let response = http.execute_with_redirects(req, http.RedirectConfig { max_redirects: 2 }) catch {
+        http.ClientError.Request { kind, .. } => return failed_page(url, request_reason(kind)),
+        http.ClientError.Response { status, .. } => return failed_page(url, "Response refused (HTTP ${status}); format or resource limit exceeded."),
+    }
+    page_from_response(url, response)
+}
+
+priv fn page_from_response(url: str, response: http.ClientResponse) -> Page {
+    let final_url = if response.url.is_empty() { url.clone() } else { response.url.clone() }
+    if response.status < 200 || response.status >= 300 {
+        return failed_page(final_url, "Server returned HTTP ${response.status}.")
+    }
+    let content_type = std.text.ascii_lower_str(response.header("Content-Type") ?? "")
+    let separator = content_type.find(";") ?? content_type.len()
+    let mime = content_type[0..separator].trim()
+    if mime != "text/html" && mime != "text/plain" && mime != "application/xhtml+xml" {
+        return failed_page(final_url, "This response type is not supported. Only HTML and plain text are rendered.")
+    }
+    let body = response.text() ?? return failed_page(final_url, "Only UTF-8 response bodies are supported.")
+    let doc = if mime == "text/plain" { plain_document(body) } else { parse_document(body) }
+    if doc.title.is_empty() { doc.title = final_url.clone() }
+    Page { url: move final_url, doc: move doc, status: "HTTP ${response.status} · ${response.body.len()} bytes" }
+}
+
+/// Development-only fetch: a literal IPv4 loopback address, HTTP, one request.
+/// No automatic redirects, DNS aliases or links can broaden the privilege.
+pub fn fetch_local_fixture(url: str) -> Page needs { http.Client } {
+    let parsed = http.parse_url(url) catch {
+        http.BadUrl { .. } => return failed_page(url, "Invalid local fixture URL.")
+    }
+    if parsed.host != "127.0.0.1" || !url.starts_with("http://") {
+        return failed_page(url, "Local fixture mode permits only literal http://127.0.0.1 addresses.")
+    }
+    let req = http.ClientRequest.get(http.url_text(parsed))
+        .with_timeout(http.ClientTimeout { total_ms: 5000 })
+        .with_max_response_bytes(MAX_BODY)
+    let response = http.Client.execute(req) catch {
+        http.ClientError.Request { kind, .. } => return failed_page(url, request_reason(kind)),
+        http.ClientError.Response { status, .. } => return failed_page(url, "Response refused (HTTP ${status})."),
+    }
+    page_from_response(url, response)
+}
+
+/// Explicit trust provider; no default/unaudited fallback or disabled validation.
+pub fn load_page(url: str) -> Page needs { http.Client } {
+    fetch_page(url)
+}

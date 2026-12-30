@@ -1,0 +1,26 @@
+namespace bloodscape
+
+test "headed shell lays out sidebar, address field, and viewport in a single scene" {
+    let state = Browser.new()
+    let scene = ui.Scene.open<Message>(256, 1240.0, 820.0)
+    let fake = ui.FakeShell {}
+    let _ = scene.step_with(state, mut fake, ui.OutlineText {}, draw)
+    let root = ui.key("root").child("workspace")
+    let .Some(side) = scene.rect_of(root.child("sidebar")) else { assert false; return }
+    let .Some(address) = scene.rect_of(root.child("main").child("toolbar").child("address")) else { assert false; return }
+    let .Some(doc) = scene.rect_of(root.child("main").child("doc-1-0")) else { assert false; return }
+    assert side.w == 236.0
+    assert address.w > 100.0
+    assert doc.w > 800.0 && doc.h > 500.0
+    assert doc.x >= side.x + side.w
+}
+
+test "headed and offscreen rendering use the same document draw path" {
+    let page = local_page(FIXTURE)
+    let scene = ui.Scene.open<Message>(512, 960.0, 720.0)
+    let fake = ui.FakeShell {}
+    let _ = scene.step_with(page, mut fake, ui.OutlineText {}, draw_offscreen)
+    let root = ui.key("document")
+    assert scene.rect_of(root.child("block-0")).is_some()
+    assert scene.rect_of(root.child("block-1")).is_some()
+}

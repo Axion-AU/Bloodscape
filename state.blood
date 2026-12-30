@@ -1,0 +1,113 @@
+namespace bloodscape
+
+pub const MAX_TABS: u64 = 8
+pub const MAX_HISTORY: u64 = 16
+pub const MAX_BOOKMARKS: u64 = 32
+
+pub struct Tab {
+    pub id: u64
+    pub entries: Vec<Page>
+    pub cursor: u64 = 0
+    pub draft: str
+    pub generation: u64 = 0
+}
+
+pub fn new_tab(id: u64) -> Tab {
+    Tab { id, entries: [local_page(HOME)], draft: HOME }
+}
+
+pub fn Tab.current(t: Tab) -> view Page { t.entries[t.cursor] }
+
+pub fn Tab.commit(mut t: Tab, move page: Page) {
+    t.entries.truncate(t.cursor + 1)
+    if t.entries.len() == MAX_HISTORY { let _ = t.entries.remove(0) ?? local_page(HOME) }
+    t.draft = page.url.clone()
+    t.entries.push(move page)
+    t.cursor = t.entries.len() - 1
+    t.generation += 1
+}
+
+pub fn Tab.back(mut t: Tab) {
+    if t.cursor > 0 {
+        t.cursor -= 1
+        t.draft = t.current().url.clone()
+        t.generation += 1
+    }
+}
+
+pub fn Tab.forward(mut t: Tab) {
+    if t.cursor + 1 < t.entries.len() {
+        t.cursor += 1
+        t.draft = t.current().url.clone()
+        t.generation += 1
+    }
+}
+
+pub fn Tab.replace_page(mut t: Tab, move page: Page) {
+    t.draft = page.url.clone()
+    let _ = t.entries.replace(t.cursor, move page) ?? local_page(HOME)
+    t.generation += 1
+}
+
+pub struct Bookmark {
+    pub title: str
+    pub url: str
+}
+
+pub struct Browser {
+    pub tabs: Vec<Tab>
+    pub active: u64 = 0
+    pub next_id: u64 = 2
+    pub bookmarks: Vec<Bookmark> = []
+    pub show_bookmarks: bool = false
+    pub notice: str = ""
+}
+
+pub fn Browser.new() -> Browser {
+    Browser { tabs: [new_tab(1)] }
+}
+
+pub fn Browser.add_tab(mut s: Browser) {
+    if s.tabs.len() >= MAX_TABS {
+        s.notice = "Tab limit reached."
+        return
+    }
+    s.tabs.push(new_tab(s.next_id))
+    s.next_id += 1
+    s.active = s.tabs.len() - 1
+    s.notice = ""
+}
+
+pub fn Browser.select_tab(mut s: Browser, i: u64) {
+    if i < s.tabs.len() { s.active = i }
+}
+
+pub fn Browser.close_tab(mut s: Browser, i: u64) {
+    if i >= s.tabs.len() { return }
+    if s.tabs.len() == 1 {
+        let _ = s.tabs.replace(0, new_tab(s.next_id)) ?? new_tab(0)
+        s.next_id += 1
+        s.active = 0
+        return
+    }
+    let _ = s.tabs.remove(i) ?? new_tab(0)
+    if i < s.active { s.active -= 1 }
+    if s.active >= s.tabs.len() { s.active = s.tabs.len() - 1 }
+}
+
+pub fn Browser.bookmark(mut s: Browser) {
+    let page = s.tabs[s.active].current()
+    for i in 0..s.bookmarks.len() {
+        if s.bookmarks[i].url == page.url {
+            let _ = s.bookmarks.remove(i) ?? Bookmark { title: "", url: "" }
+            s.notice = "Bookmark removed."
+            return
+        }
+    }
+    if s.bookmarks.len() >= MAX_BOOKMARKS {
+        s.notice = "Bookmark limit reached."
+        return
+    }
+    s.bookmarks.push(Bookmark { title: page.doc.title.clone(), url: page.url.clone() })
+    s.notice = "Bookmarked for this session."
+}

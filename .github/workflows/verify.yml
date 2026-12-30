@@ -1,0 +1,31 @@
+name: Verify Bloodscape (manual)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: ubuntu-24.04
+    container: debian:13
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install free native build tools
+        run: |
+          apt-get update
+          apt-get install -y ca-certificates curl git clang-19 lld-19 python3
+      - name: Install pinned Blood
+        run: |
+          mkdir -p /tmp/blood
+          curl -fsSL https://github.com/anomalyco/blood/releases/download/v0.0.28/blood-0.0.28-linux-x86_64.tar.gz -o /tmp/blood.tar.gz
+          echo '6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b  /tmp/blood.tar.gz' | sha256sum -c -
+          tar xzf /tmp/blood.tar.gz -C /tmp/blood
+          echo "/tmp/blood" >> "$GITHUB_PATH"
+          echo "BLOOD_TOOLCHAIN=local" >> "$GITHUB_ENV"
+          echo "BLOOD_CC=clang-19" >> "$GITHUB_ENV"
+      - name: Verify engine and pinned conformance plan
+        run: |
+          blood --version
+          blood pkg fetch
+          sh scripts/check.sh
+          sh conformance/fetch-sources.sh
