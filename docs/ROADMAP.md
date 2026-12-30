@@ -1,4 +1,4 @@
-# Bloodscape — Chrome replacement programme
+# Bloodscape Navigator — Chrome replacement programme
 
 ## Product acceptance
 

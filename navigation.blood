@@ -78,7 +78,7 @@ priv const HOME_HTML: str = """
 <a href="bloodscape:fixture">Engine demonstration</a>
 <a href="https://example.com/">Example domain</a>
 <a href="https://www.iana.org/domains/reserved">IANA reserved domains</a>
-<a href="bloodscape:about">About Bloodscape</a>
+<a href="bloodscape:about">About Bloodscape Navigator</a>
 """
 
 priv const FIXTURE_HTML: str = """
@@ -93,7 +93,7 @@ priv const FIXTURE_HTML: str = """
 """
 
 priv const ABOUT_HTML: str = """
-<title>About Bloodscape</title><h1>Bloodscape</h1>
+<title>About Bloodscape Navigator</title><h1>Bloodscape Navigator</h1>
 <p>Version 0.1.0 · Experimental native browser</p>
 <p>Blood-owned request policy, document reader, navigation state and native UI. No Chromium, WebKit, Electron or system browser is embedded.</p>
 <h2>Browse safely</h2><p>Public HTTPS only. Scripts, forms, subresources, downloads and permission requests are not implemented. No persistent history, cookies or account sync.</p>

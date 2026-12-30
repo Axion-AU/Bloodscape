@@ -55,9 +55,9 @@ pub fn main() -> u8 {
         provide { http.ClientFetch(http.ClientFetchConfig.default()) } {
             if args.is_empty() { return launch() }
             if args[0] == "--help" {
-                return output("Bloodscape 0.1 · experimental browser\nUsage: bloodscape [--headless URL | --dump-dom URL | --query-tag TAG URL | --screenshot FILE URL | --headless-local URL | --dump-dom-local URL | --query-tag-local TAG URL | --screenshot-local FILE URL | --version | --help]\n")
+                return output("Bloodscape Navigator 0.1 · experimental browser\nUsage: bloodscape [--headless URL | --dump-dom URL | --query-tag TAG URL | --screenshot FILE URL | --headless-local URL | --dump-dom-local URL | --query-tag-local TAG URL | --screenshot-local FILE URL | --version | --help]\n")
             }
-            if args[0] == "--version" { return output("Bloodscape 0.1.0\n") }
+            if args[0] == "--version" { return output("Bloodscape Navigator 0.1.0\n") }
             if args[0] == "--headless" && args.len() == 2 { return headless(args[1]) }
             if args[0] == "--dump-dom" && args.len() == 2 {
                 let .Some(url) = address_target(args[1]) else { return 2 }

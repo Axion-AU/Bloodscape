@@ -97,7 +97,10 @@ priv fn draw(s: Browser, mut v: ui.View<Message>) {
         v.key(ui.KeyIn.Char { ch: 119u32 }, ui.Mods { ctrl: true }, .Close(s.active))
         v.row("workspace", ui.Box { h: .Fill }) { mut v =>
             v.col("sidebar", ui.Box { w: .Fixed(236.0), h: .Fill, gap: 12.0, style: side }) { mut v =>
-                fill_text(mut v, "brand", "Bloodscape", 24.0, ui.FACE_SEMIBOLD, accent())
+                v.col("brand-lockup", ui.Box { gap: 1.0 }) { mut v =>
+                    fill_text(mut v, "brand", "Bloodscape", 24.0, ui.FACE_SEMIBOLD, accent())
+                    fill_text(mut v, "product", "Navigator", 15.0, ui.FACE_MEDIUM, ink())
+                }
                 v.button_box("add", "+ New tab", .Fill, .Fixed(36.0), primary, .AddTab)
                 v.scroll("tabs", ui.Box { h: .Fill, gap: 6.0 }) { mut v =>
                     for i in 0..s.tabs.len() {
@@ -190,7 +193,7 @@ priv fn on(mut s: Browser, move msg: Message, move cmds: ui.Cmds<Message>) -> ui
 }
 
 pub fn launch() -> u8 needs { ui.WindowHost, http.Client } {
-    ui.run("Bloodscape", 1240.0, 820.0, Browser.new(), draw, on)
+    ui.run("Bloodscape Navigator", 1240.0, 820.0, Browser.new(), draw, on)
 }
 
 priv fn draw_offscreen(page: Page, mut v: ui.View<Message>) {
@@ -207,7 +210,7 @@ pub fn screenshot(page: Page, path: str) -> u8 needs { ui.WindowHost, std.sys.Fs
         std.sys.Stdio.eprintln(page.doc.title)
         return 1
     }
-    let win = ui.Window.open(960.0, 720.0, "Bloodscape offscreen", .Dark, .Headless {})
+    let win = ui.Window.open(960.0, 720.0, "Bloodscape Navigator offscreen", .Dark, .Headless {})
     if !win.is_open() {
         std.sys.Stdio.eprintln("Offscreen renderer unavailable.")
         return 3

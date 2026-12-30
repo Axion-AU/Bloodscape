@@ -1,4 +1,4 @@
-# Bloodscape engineering contract
+# Bloodscape Navigator engineering contract
 
 Goal: a complete Blood-native Chrome replacement, headed and headless, with full locked Baseline support. Follow the pinned Blood skill/API docs at https://github.com/anomalyco/blood/tree/v0.0.28/skills/blood. Check official signatures with the compiler, not invented Rust-like syntax.
 

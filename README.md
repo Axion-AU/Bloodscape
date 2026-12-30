@@ -1,6 +1,6 @@
-# Bloodscape
+# Bloodscape Navigator
 
-An independent, Blood-native browser engine. **The goal is to replace Chrome, not wrap it.**
+An independent, Blood-native browser and engine. The product is Bloodscape Navigator; the engine, GitHub repository, package and executable remain Bloodscape / `bloodscape`. **The goal is to replace Chrome, not wrap it.**
 
 Bloodscape will run the same engine as a native desktop application and as a headless browser for people, CI and AI agents. The release target is every widely available and newly available Web Platform Baseline feature in the pinned catalogue, followed by continuous tracking of new features.
 
